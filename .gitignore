@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.keys/
+quote.json
+*.log
+*.db
+.next/
+out/
+cache/
+contracts/Pot.deployed.json
