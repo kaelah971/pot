@@ -21,5 +21,33 @@
   "links": {
     "celoscan": "https://celoscan.io/address/0x584D999a1a635C46318a00C07bE03b09FC41c013",
     "erc8004": "https://8004scan.io/agents/celo/10254"
+  },
+  "step2": {
+    "completedAt": "2026-12-04T22:07:04.347Z",
+    "corridor": {
+      "sellToken": "USD₮",
+      "buyToken": "cNGN",
+      "sellAmount": "1000000",
+      "buyAmount": "1452555189",
+      "quoteExpiresAt": "2026-12-04T22:08:42.000Z",
+      "approveTx": "0xdf2a14fff20cc8b618f13f3f8ebf2154f2c70c94e39f67c04fe3bce6d713b160",
+      "swapTx": "0xbde9d782676ce0a68005f85f9001c0d8bca599d873c0b98c3ab0d1a25216739c",
+      "depositTx": "0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0",
+      "potBalanceAfterDeposit": "1452555189"
+    },
+    "payday": {
+      "cap": "1452555189",
+      "periodDays": 30,
+      "capTx": "0xfe36e672be062855da4671f1453f20498c46bdbcd89beb495ee80dfed6fc5272",
+      "payee": "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d",
+      "payeeLabel": "fresh demo wallet — not an independent contractor",
+      "payeeTx": "0x594a1d7831e1bca3d6a82de8291ef4ebb9fd0cef0962cdd0e9eeee49a6509e8d",
+      "amount": "145255518",
+      "memo": "pot-step2-demo-contractor",
+      "payTx": "0x1bf3faa312b48c663b036fd21b098f340d24f7df33ce56928ea65c9c4da0456d",
+      "payeeBalanceAfter": "145255518",
+      "potBalanceAfterPay": "1307299671",
+      "paydaySpent": "145255518"
+    }
   }
 }
