@@ -54,6 +54,18 @@ Everything else can be fixed later. Those four cannot.
 
 ## Status
 
-Docs complete. No code yet.
+**Step 1 complete — Pot is live on Celo mainnet.**
 
-**Time check:** it is Fri 4 Dec ~10:30 UTC. Submissions close Mon 7 Dec 09:00 GMT — about **2 days 22 hours**. Scope is not reduced: all four tracks, every flow. The build plan fits them by putting every payment behind one pipeline with three adapters, and by testing every external dependency on Friday.
+| Item | Value |
+|---|---|
+| Pot | [`0x584D999a1a635C46318a00C07bE03b09FC41c013`](https://celoscan.io/address/0x584D999a1a635C46318a00C07bE03b09FC41c013) |
+| Owner / agent | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` (same wallet for this deploy) |
+| Token | cNGN `0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f`, 6 decimals |
+| Deploy tx | [`0xe74d9fcdd32244c39f0405aa3b6566c2d46f49b06a2a12bee1c34f27287eeb6a`](https://celoscan.io/tx/0xe74d9fcdd32244c39f0405aa3b6566c2d46f49b06a2a12bee1c34f27287eeb6a) |
+| Verification | Sourcify exact match; Celoscan verification pending an API key |
+| Tests | 17/17 Foundry tests pass (`forge test`) |
+| Tag / identity | `celo_ea3016c702c6` · ERC-8004 agent `10254` |
+
+The deployed address and evidence are also in [`deployments/celo-mainnet.json`](deployments/celo-mainnet.json).
+
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. Next: Step 2, the tagged USD₮ → cNGN corridor and payday.

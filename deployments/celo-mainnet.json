@@ -1,0 +1,25 @@
+{
+  "chainId": 42220,
+  "contract": "Pot",
+  "address": "0x584D999a1a635C46318a00C07bE03b09FC41c013",
+  "owner": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+  "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+  "token": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f",
+  "tokenSymbol": "cNGN",
+  "tokenDecimals": 6,
+  "deployTx": "0xe74d9fcdd32244c39f0405aa3b6566c2d46f49b06a2a12bee1c34f27287eeb6a",
+  "blockNumber": 84514384,
+  "gasUsed": 1679944,
+  "attributionTag": "celo_ea3016c702c6",
+  "erc8004AgentId": 10254,
+  "verification": {
+    "sourcify": "exact_match",
+    "sourcifyUrl": "https://sourcify.dev/server/v2/contract/42220/0x584D999a1a635C46318a00C07bE03b09FC41c013",
+    "verifiedAt": "2026-12-04T20:13:57Z",
+    "celoscan": "pending API key"
+  },
+  "links": {
+    "celoscan": "https://celoscan.io/address/0x584D999a1a635C46318a00C07bE03b09FC41c013",
+    "erc8004": "https://8004scan.io/agents/celo/10254"
+  }
+}
