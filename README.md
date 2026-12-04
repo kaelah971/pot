@@ -54,37 +54,94 @@ Everything else can be fixed later. Those four cannot.
 
 ## Status
 
-**Step 2 complete — the tagged corridor and payday are live on Celo mainnet.**
+**Ownership flaw fixed. New Pot is live. The refusal flow is proven on Celo mainnet.**
 
 | Item | Value |
 |---|---|
-| Pot | [`0x584D999a1a635C46318a00C07bE03b09FC41c013`](https://celoscan.io/address/0x584D999a1a635C46318a00C07bE03b09FC41c013) |
-| Owner / agent | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` (same wallet for this deploy) |
+| Pot | [`0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1`](https://celoscan.io/address/0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1) |
+| Owner (Ada) | `0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56` |
+| Agent at deploy | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` |
+| Current agent | `0x0000000000000000000000000000000000000000` — **revoked in the proof** |
 | Token | cNGN `0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f`, 6 decimals |
-| Pot balance | **1,307.299671 cNGN** after payday |
-| Deploy tx | [`0xe74d9fcdd32244c39f0405aa3b6566c2d46f49b06a2a12bee1c34f27287eeb6a`](https://celoscan.io/tx/0xe74d9fcdd32244c39f0405aa3b6566c2d46f49b06a2a12bee1c34f27287eeb6a) |
-| Verification | Sourcify exact match; Celoscan verification pending an API key |
-| Tests | 17/17 Foundry tests pass (`forge test`) |
+| Pot balance | **207.299671 cNGN** |
+| Deploy tx | [`0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185`](https://celoscan.io/tx/0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185) |
+| Verification | Sourcify **exact_match** (`matchId 60931253`); Celoscan external verification submitted by Sourcify, confirmation still needs an API key |
+| Tests | **19/19** Foundry tests pass (`forge test`) |
 | Tag / identity | `celo_ea3016c702c6` · ERC-8004 agent `10254` |
 
-### Step 2 evidence
+### Why there is a new Pot
 
-**Corridor — 1 USD₮ → 1,452.555189 cNGN via Textile**
+The old Pot was deployed with **owner == agent**. `approve()`, `setAgent()`, and `revokeAgent()` are `onlyOwner`, so that agent could approve its own over-cap request and undo its own revocation. `Pot.sol` has no `setOwner`, so this could not be repaired in place.
 
-- USD₮ approve: [`0xdf2a14fff20cc8b618f13f3f8ebf2154f2c70c94e39f67c04fe3bce6d713b160`](https://celoscan.io/tx/0xdf2a14fff20cc8b618f13f3f8ebf2154f2c70c94e39f67c04fe3bce6d713b160)
+- Old Pot: `0x584D999a1a635C46318a00C07bE03b09FC41c013` (retired, empty)
+- New Pot: `0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1` (owner Ada, agent separate at deploy)
+
+### Recovery from the old Pot
+
+- Old Pot paid **1,307.299671 cNGN** to the agent: [`0x0c05dd8186c87a2987c3b1d211367cd7ece115057ad2adab9148361feb23654c`](https://celoscan.io/tx/0x0c05dd8186c87a2987c3b1d211367cd7ece115057ad2adab9148361feb23654c)
+- Payee allowlist tx: [`0x873968cdc86d43236c2e0f025fa575b2352766e3abc640fc4bcd9213e0577da0`](https://celoscan.io/tx/0x873968cdc86d43236c2e0f025fa575b2352766e3abc640fc4bcd9213e0577da0)
+- Old Pot cNGN after recovery: **0**
+
+### New deployment + configuration
+
+The owner key deployed the new Pot with `constructor(cNGN, agent)`. The contract read back `owner = 0xcA97…CD56`, `agent = 0x9EBD…Aaf6`; **owner != agent was asserted onchain**.
+
+- Owner gas funding: [`0xf342f9dc8eca33fee160c1b17f7e4d0b73acbb9dfdbc13a55286cc2dee61f2b2`](https://celoscan.io/tx/0xf342f9dc8eca33fee160c1b17f7e4d0b73acbb9dfdbc13a55286cc2dee61f2b2)
+- Deploy: [`0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185`](https://celoscan.io/tx/0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185)
+- cNGN approve: [`0xac7c6ba1b0c19f14ad261b7bcd57d784ed5a13441f72b0937ca15d7f1c11300e`](https://celoscan.io/tx/0xac7c6ba1b0c19f14ad261b7bcd57d784ed5a13441f72b0937ca15d7f1c11300e)
+- Deposit 1,307.299671 cNGN: [`0x67eff4059f50384011a0623d28a2b2757dfc69159577d4f22788bc4723b79d3b`](https://celoscan.io/tx/0x67eff4059f50384011a0623d28a2b2757dfc69159577d4f22788bc4723b79d3b)
+- `setCard(Sam, 500 cNGN, 30 days)`: [`0x19cba1314fe498bf63dd4f5b1bef633a66f010f5a62e8872f0c8be3e823c2a6c`](https://celoscan.io/tx/0x19cba1314fe498bf63dd4f5b1bef633a66f010f5a62e8872f0c8be3e823c2a6c)
+- `setVendor(Sam, vendor, true)`: [`0xcbcb26b0e453d2a3215d4d3c20a658891fa727017044cdec47cba9aa4c3c74d1`](https://celoscan.io/tx/0xcbcb26b0e453d2a3215d4d3c20a658891fa727017044cdec47cba9aa4c3c74d1)
+- `setPaydayCap(1,307.299671 cNGN, 30 days)`: [`0xa3a00af34ad02d07ba74a5593580458f00c7af818ae948cce52d35317c6a876e`](https://celoscan.io/tx/0xa3a00af34ad02d07ba74a5593580458f00c7af818ae948cce52d35317c6a876e)
+- `setPayee(demo, true)`: [`0x168bee9fa4ca081ebf2a339bfb97c35b49970724f46602e8e61e5cb03933eabc`](https://celoscan.io/tx/0x168bee9fa4ca081ebf2a339bfb97c35b49970724f46602e8e61e5cb03933eabc)
+
+### Refusal proof — the demo
+
+| Step | Action | Result | Tx |
+|---|---|---|---|
+| 5a | agent spends 200 cNGN | success, `Spent` event | [`0x6f375c…97503`](https://celoscan.io/tx/0x6f375c9eed65198eae119ed833ff2309e1e7af2f771ae47c8effb9a7f4e97503) |
+| 5b | agent spends 900 cNGN | **reverts `OverCap`**, funds unchanged | [`0xfda99c…59985`](https://celoscan.io/tx/0xfda99cb717c202fcf7cc41d69a622befc4c8bb1eb8b5ddd101b0b38e74e59985) |
+| 5c | agent files `requestSpend(900)` | success, `ApprovalRequested(id)` | [`0x54559d…44072`](https://celoscan.io/tx/0x54559dc8181c88dac6903838c388f9a446249754a09ffe5b6032b84c61544072) |
+| 5d | **agent tries `approve(id)`** | **reverts `NotOwner`** | [`0xb29b7c…a0ed4`](https://celoscan.io/tx/0xb29b7c83ef93c139d9c1264713907fef17ceb5e963e4d17fd132f26d06ba0ed4) |
+| 5e | owner approves | success | [`0x4245f5…320f79`](https://celoscan.io/tx/0x4245f5316218609bba76ad6daa708dbd5bce231a7df33282b4ea34fbd8320f79) |
+| 5f | agent retries | success, 900 cNGN paid | [`0xa21e59…1de53`](https://celoscan.io/tx/0xa21e595382603d9ac4baf9b6cdd31bd6263476f2a45431a0fcb22a726dc1de53) |
+| 5g | agent retries again | **reverts `RequestExecuted`** | [`0x62d3f1…5cd59`](https://celoscan.io/tx/0x62d3f1d8e94e048b0059867d181f5b953cacb2d16fa869ec587339001505cd59) |
+| 5h | owner revokes agent | success; `agent()` becomes zero | [`0x33ebba…05674`](https://celoscan.io/tx/0x33ebba92e8f54cabf815809231d6058ba7c57e138b31eafea39c9da0a2605674) |
+| 5i | revoked agent spends 10 cNGN | **reverts `NotAgent`**, funds unchanged | [`0xbea98e…c73d6`](https://celoscan.io/tx/0xbea98eef680db528b91cb18941b0bc2b9f75f097d275e515beb81f5f017c73d6) |
+
+The four reverts are deliberate evidence, not failures:
+
+- **5b** proves the card cap is enforced by the contract before any transfer.
+- **5d** proves the agent key cannot approve its own request; only Ada can.
+- **5g** proves an approval is one-shot.
+- **5i** proves `revokeAgent()` is real and immediate.
+
+After 5b, the Pot still held 1,107.299671 cNGN. After 5i, it still held 207.299671 cNGN. No refused attempt moved funds.
+
+### Final state
+
+| Holder | cNGN |
+|---|---:|
+| New Pot | 207.299671 |
+| Vendor (demo) | 1,100.000000 |
+| Payee (demo) | 145.255518 |
+| Old Pot | 0 |
+| Agent wallet | 0 |
+
+All **19** transactions in this migration — recovery, funding, deploy, configuration, the nine-step proof, and all four reverts — carry `celo_ea3016c702c6`. Machine-readable hashes are in [`deployments/celo-mainnet.json`](deployments/celo-mainnet.json).
+
+### Legacy corridor evidence
+
+The tagged Textile conversion happened on the old Pot before retirement and remains valid: **1 USD₮ → 1,452.555189 cNGN**.
+
 - Swap: [`0xbde9d782676ce0a68005f85f9001c0d8bca599d873c0b98c3ab0d1a25216739c`](https://celoscan.io/tx/0xbde9d782676ce0a68005f85f9001c0d8bca599d873c0b98c3ab0d1a25216739c)
-- cNGN approve: [`0xf8e95cff081f56837de9c405ed557822e8dd3b33c7b4377c09267d95a15b0fc6`](https://celoscan.io/tx/0xf8e95cff081f56837de9c405ed557822e8dd3b33c7b4377c09267d95a15b0fc6)
-- Pot deposit: [`0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0`](https://celoscan.io/tx/0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0)
+- Deposit: [`0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0`](https://celoscan.io/tx/0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0)
+- Payday to demo payee: [`0x1bf3faa312b48c663b036fd21b098f340d24f7df33ce56928ea65c9c4da0456d`](https://celoscan.io/tx/0x1bf3faa312b48c663b036fd21b098f340d24f7df33ce56928ea65c9c4da0456d)
 
-**Payday — 145.255518 cNGN to a demo payee**
+The new Pot was funded from the recovered cNGN; it did not need a second corridor swap.
 
-- Payday cap: 1,452.555189 cNGN / 30 days, tx [`0xfe36e672be062855da4671f1453f20498c46bdbcd89beb495ee80dfed6fc5272`](https://celoscan.io/tx/0xfe36e672be062855da4671f1453f20498c46bdbcd89beb495ee80dfed6fc5272)
-- Payee allowlisted: [`0x594a1d7831e1bca3d6a82de8291ef4ebb9fd0cef0962cdd0e9eeee49a6509e8d`](https://celoscan.io/tx/0x594a1d7831e1bca3d6a82de8291ef4ebb9fd0cef0962cdd0e9eeee49a6509e8d)
-- Pay: [`0x1bf3faa312b48c663b036fd21b098f340d24f7df33ce56928ea65c9c4da0456d`](https://celoscan.io/tx/0x1bf3faa312b48c663b036fd21b098f340d24f7df33ce56928ea65c9c4da0456d)
-- Payee: `0x09455A618c25d8d14Bcc254Ab2d114f41F49328d`; received 145.255518 cNGN.
+### Disclosure
 
-**Disclosure:** the payee is a fresh demo wallet, **not an independent contractor or an outside user**. This proves the onchain payment path; independent demand is not claimed.
+Owner, member, vendor, and payee are **generated demo keys**, not real people. The owner key is separate from the agent key; no private key is committed. The vendor and payee are not independent users; the onchain paths and policy boundaries are real.
 
-All seven transactions above carry the ERC-8021 tag `celo_ea3016c702c6`. The deployed address and machine-readable evidence are in [`deployments/celo-mainnet.json`](deployments/celo-mainnet.json).
-
-**Time check:** submissions close Mon 7 Dec 09:00 GMT. Next: Step 3, the agent loop and payment adapters, then the refusal/approval demo.
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. The agent is currently revoked; before Step 3, the owner must `setAgent()` to the Altana wallet (or the agent wallet) and then build the agent loop. No UI has been built yet.

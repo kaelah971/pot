@@ -340,6 +340,38 @@ contract PotTest is Test {
         assertEq(token.balanceOf(payee), 120 * UNIT);
     }
 
+    // Step 5d: the agent must never be able to approve its own request.
+    function testAgentCannotApproveRequest() public {
+        _fund(500 * UNIT);
+        _card();
+
+        vm.prank(agent);
+        bytes32 id = pot.requestSpend(member, vendor, 10 * UNIT, MEMO);
+
+        vm.prank(agent);
+        vm.expectRevert(Pot.NotOwner.selector);
+        pot.approve(id);
+
+        (,,,, bool approved,) = pot.requestOf(id);
+        assertFalse(approved);
+    }
+
+    // The agent must not be able to undo its own revocation or rotate itself.
+    function testAgentCannotRevokeOrRotateAgent() public {
+        _fund(500 * UNIT);
+        _card();
+
+        vm.prank(agent);
+        vm.expectRevert(Pot.NotOwner.selector);
+        pot.revokeAgent();
+
+        vm.prank(agent);
+        vm.expectRevert(Pot.NotOwner.selector);
+        pot.setAgent(address(0x1234));
+
+        assertEq(pot.agent(), agent);
+    }
+
     function testRequestAndRetrySucceedsOnce() public {
         _fund(500 * UNIT);
         _card();

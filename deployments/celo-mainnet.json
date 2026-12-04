@@ -1,53 +1,171 @@
 {
   "chainId": 42220,
   "contract": "Pot",
-  "address": "0x584D999a1a635C46318a00C07bE03b09FC41c013",
-  "owner": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+  "address": "0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1",
+  "owner": "0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56",
   "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+  "agentCurrent": "0x0000000000000000000000000000000000000000",
+  "revoked": true,
+  "ownerEqualsAgentAtDeploy": false,
   "token": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f",
   "tokenSymbol": "cNGN",
   "tokenDecimals": 6,
-  "deployTx": "0xe74d9fcdd32244c39f0405aa3b6566c2d46f49b06a2a12bee1c34f27287eeb6a",
-  "blockNumber": 84514384,
+  "deployTx": "0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185",
+  "blockNumber": 84522432,
   "gasUsed": 1679944,
   "attributionTag": "celo_ea3016c702c6",
   "erc8004AgentId": 10254,
   "verification": {
     "sourcify": "exact_match",
-    "sourcifyUrl": "https://sourcify.dev/server/v2/contract/42220/0x584D999a1a635C46318a00C07bE03b09FC41c013",
-    "verifiedAt": "2026-12-04T20:13:57Z",
-    "celoscan": "pending API key"
+    "sourcifyUrl": "https://sourcify.dev/server/v2/contract/42220/0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1",
+    "verifiedAt": "2026-12-04T22:27:02Z",
+    "matchId": "60931253",
+    "celoscan": "external verification submitted by Sourcify; confirmation still needs an API key"
   },
   "links": {
-    "celoscan": "https://celoscan.io/address/0x584D999a1a635C46318a00C07bE03b09FC41c013",
+    "celoscan": "https://celoscan.io/address/0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1",
     "erc8004": "https://8004scan.io/agents/celo/10254"
   },
-  "step2": {
-    "completedAt": "2026-12-04T22:07:04.347Z",
-    "corridor": {
-      "sellToken": "USD₮",
-      "buyToken": "cNGN",
-      "sellAmount": "1000000",
-      "buyAmount": "1452555189",
-      "quoteExpiresAt": "2026-12-04T22:08:42.000Z",
-      "approveTx": "0xdf2a14fff20cc8b618f13f3f8ebf2154f2c70c94e39f67c04fe3bce6d713b160",
-      "swapTx": "0xbde9d782676ce0a68005f85f9001c0d8bca599d873c0b98c3ab0d1a25216739c",
-      "depositTx": "0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0",
-      "potBalanceAfterDeposit": "1452555189"
+  "balances": {
+    "potCNGN": "207299671",
+    "vendorCNGN": "1100000000",
+    "payeeCNGN": "145255518",
+    "agentCNGN": "0",
+    "oldPotCNGN": "0",
+    "agentCELO": "73.4943176525",
+    "ownerCELO": "0.411305705"
+  },
+  "migration": {
+    "previousDeployment": {
+      "address": "0x584D999a1a635C46318a00C07bE03b09FC41c013",
+      "owner": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+      "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+      "deployTx": "0xe74d9fcdd32244c39f0405aa3b6566c2d46f49b06a2a12bee1c34f27287eeb6a",
+      "reason": "owner == agent; approve/revoke were owner-only, so the agent could self-approve and undo revocation; no setOwner exists, so this Pot was retired",
+      "recovery": {
+        "setPayeeTx": "0x873968cdc86d43236c2e0f025fa575b2352766e3abc640fc4bcd9213e0577da0",
+        "amount": "1307299671",
+        "payTx": "0x0c05dd8186c87a2987c3b1d211367cd7ece115057ad2adab9148361feb23654c",
+        "agentBalanceBefore": "0",
+        "agentBalanceAfter": "1307299671",
+        "oldPotBalanceAfter": "0",
+        "completedAt": "2026-12-04T22:25:59.632Z"
+      },
+      "step2": {
+        "completedAt": "2026-12-04T22:07:04.347Z",
+        "corridor": {
+          "sellToken": "USD₮",
+          "buyToken": "cNGN",
+          "sellAmount": "1000000",
+          "buyAmount": "1452555189",
+          "quoteExpiresAt": "2026-12-04T22:08:42.000Z",
+          "approveTx": "0xdf2a14fff20cc8b618f13f3f8ebf2154f2c70c94e39f67c04fe3bce6d713b160",
+          "swapTx": "0xbde9d782676ce0a68005f85f9001c0d8bca599d873c0b98c3ab0d1a25216739c",
+          "depositTx": "0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0",
+          "potBalanceAfterDeposit": "1452555189"
+        },
+        "payday": {
+          "cap": "1452555189",
+          "periodDays": 30,
+          "capTx": "0xfe36e672be062855da4671f1453f20498c46bdbcd89beb495ee80dfed6fc5272",
+          "payee": "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d",
+          "payeeLabel": "fresh demo wallet — not an independent contractor",
+          "payeeTx": "0x594a1d7831e1bca3d6a82de8291ef4ebb9fd0cef0962cdd0e9eeee49a6509e8d",
+          "amount": "145255518",
+          "memo": "pot-step2-demo-contractor",
+          "payTx": "0x1bf3faa312b48c663b036fd21b098f340d24f7df33ce56928ea65c9c4da0456d",
+          "payeeBalanceAfter": "145255518",
+          "potBalanceAfterPay": "1307299671",
+          "paydaySpent": "145255518"
+        }
+      }
     },
-    "payday": {
-      "cap": "1452555189",
-      "periodDays": 30,
-      "capTx": "0xfe36e672be062855da4671f1453f20498c46bdbcd89beb495ee80dfed6fc5272",
+    "ownerFundingTx": "0xf342f9dc8eca33fee160c1b17f7e4d0b73acbb9dfdbc13a55286cc2dee61f2b2",
+    "newDeployTx": "0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185",
+    "newDeployBlock": 84522432,
+    "newDeployGas": 1679944,
+    "configuration": {
+      "approveTx": "0xac7c6ba1b0c19f14ad261b7bcd57d784ed5a13441f72b0937ca15d7f1c11300e",
+      "depositTx": "0x67eff4059f50384011a0623d28a2b2757dfc69159577d4f22788bc4723b79d3b",
+      "cardTx": "0x19cba1314fe498bf63dd4f5b1bef633a66f010f5a62e8872f0c8be3e823c2a6c",
+      "vendorTx": "0xcbcb26b0e453d2a3215d4d3c20a658891fa727017044cdec47cba9aa4c3c74d1",
+      "paydayCapTx": "0xa3a00af34ad02d07ba74a5593580458f00c7af818ae948cce52d35317c6a876e",
+      "payeeTx": "0x168bee9fa4ca081ebf2a339bfb97c35b49970724f46602e8e61e5cb03933eabc",
+      "member": "0x08737edBC879D641B0Fdb687C36125eD6199C9a6",
+      "vendor": "0x46e907cf4695797F3e41300Aa9505F797D5Ce962",
       "payee": "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d",
-      "payeeLabel": "fresh demo wallet — not an independent contractor",
-      "payeeTx": "0x594a1d7831e1bca3d6a82de8291ef4ebb9fd0cef0962cdd0e9eeee49a6509e8d",
-      "amount": "145255518",
-      "memo": "pot-step2-demo-contractor",
-      "payTx": "0x1bf3faa312b48c663b036fd21b098f340d24f7df33ce56928ea65c9c4da0456d",
-      "payeeBalanceAfter": "145255518",
-      "potBalanceAfterPay": "1307299671",
-      "paydaySpent": "145255518"
+      "cardCap": "500000000",
+      "periodDays": 30,
+      "paydayCap": "1307299671",
+      "potBalance": "1307299671",
+      "completedAt": "2026-12-04T22:28:12.620Z"
+    },
+    "refusalProof": {
+      "completedAt": "2026-12-04T22:29:59.812Z",
+      "owner": "0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56",
+      "agentBeforeRevoke": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+      "agentAfterRevoke": "0x0000000000000000000000000000000000000000",
+      "potInitial": "1307299671",
+      "potFinal": "207299671",
+      "vendorFinal": "1100000000",
+      "allowedSpend": {
+        "tx": "0x6f375c9eed65198eae119ed833ff2309e1e7af2f771ae47c8effb9a7f4e97503",
+        "amount": "200000000",
+        "spentEvent": true,
+        "potAfter": "1107299671",
+        "vendorAfter": "200000000"
+      },
+      "overCap": {
+        "tx": "0xfda99cb717c202fcf7cc41d69a622befc4c8bb1eb8b5ddd101b0b38e74e59985",
+        "revert": "OverCap",
+        "callRevert": "OverCap",
+        "potAfter": "1107299671",
+        "vendorAfter": "200000000",
+        "fundsUnchanged": true
+      },
+      "request": {
+        "tx": "0x54559dc8181c88dac6903838c388f9a446249754a09ffe5b6032b84c61544072",
+        "id": "0x24d2108da630cfb9c474c3a52878b0f158af7e40de20848c80dd7d0719f1f929",
+        "amount": "900000000"
+      },
+      "agentApprove": {
+        "tx": "0xb29b7c83ef93c139d9c1264713907fef17ceb5e963e4d17fd132f26d06ba0ed4",
+        "revert": "NotOwner",
+        "callRevert": "NotOwner"
+      },
+      "ownerApprove": {
+        "tx": "0x4245f5316218609bba76ad6daa708dbd5bce231a7df33282b4ea34fbd8320f79",
+        "id": "0x24d2108da630cfb9c474c3a52878b0f158af7e40de20848c80dd7d0719f1f929"
+      },
+      "retry": {
+        "tx": "0xa21e595382603d9ac4baf9b6cdd31bd6263476f2a45431a0fcb22a726dc1de53",
+        "potAfter": "207299671",
+        "vendorAfter": "1100000000"
+      },
+      "retryTwice": {
+        "tx": "0x62d3f1d8e94e048b0059867d181f5b953cacb2d16fa869ec587339001505cd59",
+        "revert": "RequestExecuted",
+        "callRevert": "RequestExecuted"
+      },
+      "revoke": {
+        "tx": "0x33ebba92e8f54cabf815809231d6058ba7c57e138b31eafea39c9da0a2605674"
+      },
+      "revokedSpend": {
+        "tx": "0xbea98eef680db528b91cb18941b0bc2b9f75f097d275e515beb81f5f017c73d6",
+        "revert": "NotAgent",
+        "callRevert": "NotAgent",
+        "potAfter": "207299671",
+        "vendorAfter": "1100000000",
+        "fundsUnchanged": true
+      }
+    },
+    "keys": {
+      "owner": "0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56",
+      "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+      "member": "0x08737edBC879D641B0Fdb687C36125eD6199C9a6",
+      "vendor": "0x46e907cf4695797F3e41300Aa9505F797D5Ce962",
+      "payee": "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d",
+      "note": "All addresses above are generated demo keys. Owner is separate from agent; no private key is committed."
     }
   }
 }
