@@ -1,0 +1,13 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Pot",
+  "description": "An agent that runs a small company's money on Celo. It spends inside cards the owner configures, stops and asks a verified human when a spend is outside the card, and runs payday in local currency. Built for Agents Open for Business.",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://www.loops.house/agents-open-for-business"
+    }
+  ],
+  "supportedTrust": ["reputation"],
+  "active": true
+}

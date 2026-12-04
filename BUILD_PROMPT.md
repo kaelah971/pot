@@ -38,6 +38,17 @@ pot/
 **Agent wallet:** `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6`
 **Balances right now:** ~75.07 CELO, 1.20 USD₮ on Celo mainnet.
 
+**Step 0 is DONE — do not redo it.** Verified on Celo mainnet:
+
+- **Attribution tag** `celo_ea3016c702c6` — in `.env`, helper at `shared/tag.js`
+- **First tagged tx** `0x49b288b6e497d8a7fd6dcc5005ca46add7f689f908e08276712b38d185d34f80`
+- **ERC-8004 agentId 10254**, registry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`
+  — `https://8004scan.io/agents/celo/10254`
+- `shared/tag.js` exports `withTag()` and `readTag()`. Route every send through it.
+- `scripts/prove-tag.js` and `scripts/register-8004.js` show the working pattern.
+
+**Two traps found the hard way:** the ERC-8004 `register(string)` call needs ~627k gas (a 400k cap reverts), and a contract still executes correctly when the ERC-8021 suffix is appended — but estimate gas on the *tagged* calldata, not the plain one.
+
 You have signing authority over this wallet. It is hackathon money. Do not send funds anywhere except contracts and addresses required by this build.
 
 ---
@@ -91,7 +102,7 @@ wBRL  0xD76F5Faf6888e24D9F04Bf92a0c8B921FE4390e0
 
 ## What to build, in this order
 
-**Step 0 — gates (do not skip, do not reorder)**
+**Step 0 — gates — ALREADY COMPLETE, skip to Step 1**
 1. Enroll on Loops House; capture the attribution tag.
 2. Register the agent on ERC-8004 from the agent wallet.
 3. Wire `sendTagged()` and prove it with one throwaway mainnet tx.
