@@ -329,4 +329,4 @@ The new Pot was funded from the recovered cNGN; it did not need a second corrido
 
 Owner, member, vendor, and payee are **generated demo keys**, not real people. The owner key is separate from the agent key; no private key is committed. The vendor and payee are not independent users; the onchain paths and policy boundaries are real.
 
-**Time check:** submissions close Mon 7 Dec 09:00 GMT. All four tracks are built. Next is the 90-second video.
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. All four tracks have a demo path; Agent Vault reuses the existing x402 settlement, disclosed below. Next is the 90-second video.
