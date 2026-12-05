@@ -1,0 +1,54 @@
+{
+  "site": "news.ycombinator.com",
+  "startedAt": "2026-12-05T18:06:03.529Z",
+  "log": [
+    "opened https://news.ycombinator.com/login",
+    "pre-fill screenshot captured",
+    "login ycombinator website news.ycombinator.com tokens password,username",
+    "vault filled both fields (agent holds no values)",
+    "landed https://news.ycombinator.com/",
+    "observe {\"passwordField\":false,\"identifierField\":false,\"contactField\":false,\"codeSent\":false,\"error\":false,\"rateLimited\":false,\"signInPrompt\":false,\"accountControl\":false,\"errorText\":[],\"reason\":\"nothing recognized on the page\"}",
+    "no logout control: error",
+    "post-fill screenshot redaction=blackout reason=a token was filled, or is being filled, in this session, and a page can echo a filled value as visible text anywhere on it"
+  ],
+  "loginUrl": "https://news.ycombinator.com/login",
+  "url": "https://news.ycombinator.com/",
+  "observe": {
+    "passwordField": false,
+    "identifierField": false,
+    "contactField": false,
+    "codeSent": false,
+    "error": false,
+    "rateLimited": false,
+    "signInPrompt": false,
+    "accountControl": false,
+    "errorText": [],
+    "reason": "nothing recognized on the page"
+  },
+  "logoutLink": false,
+  "signedIn": false,
+  "afterFillScreenshot": {
+    "redaction": "blackout",
+    "reason": "a token was filled, or is being filled, in this session, and a page can echo a filled value as visible text anywhere on it"
+  },
+  "login": {
+    "label": "ycombinator",
+    "website": "news.ycombinator.com",
+    "tokens": [
+      "password",
+      "username"
+    ]
+  },
+  "confirmed": false,
+  "finishedAt": "2026-12-05T18:06:29.936Z",
+  "refusedBySite": true,
+  "notClaimed": "Agent Vault track is dropped; no third-party signed-in page was obtained.",
+  "localValidationCheck": {
+    "site": "news.ycombinator.com",
+    "at": "2026-12-05T18:08:52.897Z",
+    "browser": "local Chrome, headless",
+    "url": "https://news.ycombinator.com/login",
+    "text": "Validation required. If this doesn't work, you can email\nhn@ycombinator.com with your username and we'll try to help.\n\nLogin\n\n\nusername:\t\npassword:\t\n\n\n\n\nForgot your password?\n\n",
+    "loggedIn": false
+  }
+}

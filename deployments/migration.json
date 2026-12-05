@@ -1,6 +1,6 @@
 {
   "oldPot": "0x584D999a1a635C46318a00C07bE03b09FC41c013",
-  "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+  "agent": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57",
   "recovery": {
     "setPayeeTx": "0x873968cdc86d43236c2e0f025fa575b2352766e3abc640fc4bcd9213e0577da0",
     "amount": "1307299671",
@@ -345,20 +345,35 @@
     "cardRemainingAfterSeed": "70000000"
   },
   "vessel": {
-    "pot": "0xdf97446ccb8dd646ee603a5fad685376258606d9",
+    "product": "Vessel",
+    "contract": "Pot",
+    "address": "0xdf97446ccb8dd646ee603a5fad685376258606d9",
     "owner": "0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56",
-    "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+    "agent": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57",
     "deployTx": "0x47bd1c76cbc255eff16e13ad92c906a2ef904676691d3661b140a5b2e17f3876",
     "blockNumber": 84558608,
-    "configuredAt": "2026-12-05T08:59:01.607Z",
-    "configTx": {
-      "card": "0x78fc2087783a1bbf415c7ab6a1bd84ad0cf975c6b0f5c857925a4b78d4496f53",
-      "vendor": "0x95f24cb72d896f714de6a5040044e8372b06149e57c824c7223dafb5c68b7d68",
-      "paydayCap": "0xb429420a6ca3184021e9f923baa7967fc3daf017822430fba5e7882aab1e239e",
-      "payee": "0xd0e71ad919ed0cd5eaff397b09ec3055ef41a219f330030d839f7aae7670cb3d"
+    "funding": {
+      "vendorApproveTx": "0x034782cddabad3d7ac5cd32bc5228cd8d4db6e4bb7e4ca22925a313ca7213cb0",
+      "vendorDepositTx": "0x2f0a80358fd5c5c24fe7f4b19cfa02497aa17ed5a0a67d5395da97559998c9db",
+      "amount": "220000000",
+      "note": "200 requested plus a 20 reserve so pot balance >= card remaining after the final 30 payday."
     },
-    "fundApproveTx": "0x034782cddabad3d7ac5cd32bc5228cd8d4db6e4bb7e4ca22925a313ca7213cb0",
-    "fundTx": "0x2f0a80358fd5c5c24fe7f4b19cfa02497aa17ed5a0a67d5395da97559998c9db",
+    "config": {
+      "member": "0x08737edBC879D641B0Fdb687C36125eD6199C9a6",
+      "vendor": "0x46e907cf4695797F3e41300Aa9505F797D5Ce962",
+      "vendorLabel": "Domain & tools",
+      "payee": "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d",
+      "payeeLabel": "Contractor",
+      "cardCap": "100000000",
+      "periodDays": 30,
+      "paydayCap": "200000000",
+      "txs": {
+        "card": "0x78fc2087783a1bbf415c7ab6a1bd84ad0cf975c6b0f5c857925a4b78d4496f53",
+        "vendor": "0x95f24cb72d896f714de6a5040044e8372b06149e57c824c7223dafb5c68b7d68",
+        "paydayCap": "0xb429420a6ca3184021e9f923baa7967fc3daf017822430fba5e7882aab1e239e",
+        "payee": "0xd0e71ad919ed0cd5eaff397b09ec3055ef41a219f330030d839f7aae7670cb3d"
+      }
+    },
     "story": {
       "allowedSpend": {
         "tx": "0xd19bfc0b6be5d42f8cc8ad272abd43c8bb96192cdd8ccbcf15b29c175bdcda66",
@@ -404,7 +419,57 @@
           "agentId": 267,
           "price": "20 cNGN"
         }
+      },
+      "fix1": {
+        "uiSpend": {
+          "tx": "0x024651e619ae3d005d494e91d72db64363039da53c244b7afbc420fede719817",
+          "amount": "20000000",
+          "button": "Renew the domain",
+          "signedBy": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57"
+        },
+        "oldKey": {
+          "tx": "0x8efaf46de30558067627349390290ce2683f97fcb6afa4924797c4767f6a9a0e",
+          "error": "NotAgent"
+        }
       }
+    },
+    "invariant": {
+      "potBalance": "60000000",
+      "cardRemaining": "60000000",
+      "holds": true
+    },
+    "events": {
+      "AgentSet": 1,
+      "Deposited": 1,
+      "CardSet": 1,
+      "VendorSet": 1,
+      "PaydayCapSet": 1,
+      "PayeeSet": 1,
+      "Spent": 2,
+      "ApprovalRequested": 1,
+      "Approved": 1,
+      "Retried": 1,
+      "Paid": 1
+    },
+    "memos": [
+      "domain-renewal",
+      "design-tool",
+      "contractor-payday"
+    ],
+    "verification": {
+      "sourcify": "exact_match",
+      "sourcifyUrl": "https://sourcify.dev/server/v2/contract/42220/0xdf97446ccb8dd646ee603a5fad685376258606d9",
+      "verifiedAt": "2026-12-05T08:30:24Z",
+      "matchId": "60952572"
+    },
+    "agentAtDeploy": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+    "selfAgent": {
+      "address": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57",
+      "agentId": 267,
+      "fundTx": "0xedff67ab83b3dca9dff23523fa77418480e200763c63e75ecb334034aca4d822",
+      "setAgentTx": "0xf31f9112bd5c91f306e6d328da52de1aff650387a979140ac117a35fd6e22b28",
+      "oldKeyRefusedTx": "0x8efaf46de30558067627349390290ce2683f97fcb6afa4924797c4767f6a9a0e",
+      "uiSpendTx": "0x024651e619ae3d005d494e91d72db64363039da53c244b7afbc420fede719817"
     }
   },
   "self": {

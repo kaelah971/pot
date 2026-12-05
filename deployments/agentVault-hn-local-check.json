@@ -1,0 +1,8 @@
+{
+  "site": "news.ycombinator.com",
+  "at": "2026-12-05T18:08:52.897Z",
+  "browser": "local Chrome, headless",
+  "url": "https://news.ycombinator.com/login",
+  "text": "Validation required. If this doesn't work, you can email\nhn@ycombinator.com with your username and we'll try to help.\n\nLogin\n\n\nusername:\t\npassword:\t\n\n\n\n\nForgot your password?\n\n",
+  "loggedIn": false
+}

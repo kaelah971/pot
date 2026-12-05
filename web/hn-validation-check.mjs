@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+import fs from 'fs';
+const cred = JSON.parse(fs.readFileSync('../.keys/hn-login.json', 'utf8'));
+const out = { site: 'news.ycombinator.com', at: new Date().toISOString(), browser: 'local Chrome, headless' };
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const p = await b.newPage({ viewport: { width: 1100, height: 900 } });
+await p.goto('https://news.ycombinator.com/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await p.fill('input[name=acct]', cred.username);
+await p.fill('input[name=pw]', cred.password);
+await Promise.all([p.waitForNavigation({ waitUntil: 'domcontentloaded' }), p.click('input[type=submit]')]);
+out.url = p.url();
+out.text = (await p.locator('body').innerText()).slice(0, 600);
+out.loggedIn = (await p.locator('a[href*="logout"]').count()) > 0;
+await p.screenshot({ path: '../web/public/screens/agentvault-hn-validation.png', fullPage: true });
+await b.close();
+fs.writeFileSync('../deployments/agentVault-hn-local-check.json', JSON.stringify(out, null, 2));
+console.log(JSON.stringify({ url: out.url, loggedIn: out.loggedIn, text: out.text }, null, 2));

@@ -35,9 +35,8 @@ Built for **Agents Open for Business** (Celo, 20 Nov – 7 Dec 2026).
 | **Altana Smart Agentic Wallets** | $750 + 25k XP / $250 + 10k XP | the agent's spending authority is an Altana session key: cap, contract allowlist, expiry, revoked in one tx |
 | **Stablecoin Corridors** (Textile FX) | $1,000 / $600 / $400 | tagged Textile conversion in the funding flow; cNGN reaches a recipient outside the team |
 | **Self Agent ID** | $700 / $300 | the Vessel refuses any agent without a verified unique human behind it; Self Agent ID 267 unlocks the 200 + price, unsigned still 401 |
-| **Agent Vault** | $700 / $300 | the agent signed in to a real website through Agent Vault; the vault injected the password, the agent never saw it; sign-in meets the FAQ requirement |
 
-A project may enter all four and win up to two, one placement per track. **We enter all four.**
+A project may enter all four and win up to two, one placement per track. **We enter three.** The Agent Vault attempt is recorded at the end of this file; it is **not claimed**.
 
 ---
 
@@ -64,10 +63,11 @@ Everything else can be fixed later. Those four cannot.
 |---|---|
 | Vessel (Pot #3) | `0xdf97446ccb8dd646ee603a5fad685376258606d9` |
 | Owner | `0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56` |
-| Agent | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` |
+| Agent | `0x929Eb2079a5CA73D401C5906A294984Dd924Dc57` (Self Agent ID 267) |
+| Agent at deploy | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` |
 | Deploy | [`0x47bd1c76cbc255eff16e13ad92c906a2ef904676691d3661b140a5b2e17f3876`](https://celoscan.io/tx/0x47bd1c76cbc255eff16e13ad92c906a2ef904676691d3661b140a5b2e17f3876) |
-| Balance | **80 cNGN** after the story |
-| Card | 100 cNGN / 30 days; 80 remaining |
+| Balance | **60 cNGN** after the story + Fix 1 |
+| Card | 100 cNGN / 30 days; 60 remaining, 40 spent |
 | Payday | 30 cNGN to Contractor; cap 200 |
 | Verification | Sourcify **exact_match** (`matchId 60952572`) |
 | Tests | 19/19 Foundry tests pass |
@@ -86,12 +86,23 @@ Everything else can be fixed later. Those four cannot.
 | f | unsigned Self agent asks to spend | **401 `self_agent_required`**, no tx |
 
 The 90 cNGN refusal is genuine arithmetic: **90 > 80**. No seeded spend and no internal
-memo labels. Event count on Pot #3: `Deposited 1, CardSet 1, VendorSet 1,
-PaydayCapSet 1, PayeeSet 1, Spent 1, ApprovalRequested 1, Approved 1, Retried 1, Paid 1`.
-Final invariant: **pot balance 80 ≥ card remaining 80**.
+memo labels. Event count on Pot #3 after Fix 1: `Deposited 1, CardSet 1, VendorSet 1,
+PaydayCapSet 1, PayeeSet 1, Spent 2, ApprovalRequested 1, Approved 1, Retried 1, Paid 1`.
+Final invariant after the clean story: **pot balance 80 ≥ card remaining 80**.
 
 The 20 cNGN reserve is the only deviation from “fund 200”: the requested 200 plus 20 keeps
 the invariant true at the final frame, because 200 − 20 − 90 − 30 = 60 < 80.
+
+### Fix 1 — the verified agent is the contract agent
+
+The Pot's agent is set by the owner to the address holding Self Agent ID 267. A key with no verified human behind it cannot spend.
+
+- Fund the verified key with 1.5 CELO: [`0xedff67ab…d822`](https://celoscan.io/tx/0xedff67ab83b3dca9dff23523fa77418480e200763c63e75ecb334034aca4d822)
+- Owner `setAgent(0x929E…dc57)`: [`0xf31f9112…2b28`](https://celoscan.io/tx/0xf31f9112bd5c91f306e6d328da52de1aff650387a979140ac117a35fd6e22b28)
+- UI spend 20 signed by the verified key: [`0x024651e6…9817`](https://celoscan.io/tx/0x024651e619ae3d005d494e91d72db64363039da53c244b7afbc420fede719817)
+- Old key `0x9EBD…Aaf6` spend → **reverted `NotAgent`**: [`0x8efaf46d…9a0e`](https://celoscan.io/tx/0x8efaf46de30558067627349390290ce2683f97fcb6afa4924797c4767f6a9a0e)
+
+Two keys, one Pot: only the Self-verified key is the agent. Current invariant: **pot 60 ≥ card remaining 60**.
 
 ### Self Agent ID gate
 
@@ -132,37 +143,35 @@ expected browser 401 resource message.
 
 ---
 
-### Agent Vault — real website sign-in
+### Agent Vault — attempted, not claimed
 
 In Agent Vault's own words: **“Give an AI agent a card and an account without
 giving it your credentials.”**
 
-A real sign-in was completed by the agent through an Agent Vault proxy session,
-against **Loom Design** at https://vessel-vendor.vercel.app. Loom is a
-self-hosted demo vendor with a normal username/password sign-in and no API. The
-agent held only Agent Vault mock tokens; the vault injected the real username and
-password inside its browser.
+We tried to earn this track twice, and neither attempt produced a compliant
+third-party sign-in.
 
-The checkout adapter is one `PaymentAdapter` (`id: "checkout"`) with
-`quote()`/`execute()`. `policy.check()` runs first and reads the Vessel card:
-**90 cNGN is refused `OverCap`** at the remaining 80; **80 cNGN is allowed**.
-The sign-in itself is login-only and moves no money. Per the hackathon FAQ,
-sign-in meets the Agent Vault track requirement; **no card purchase was made**.
+1. **Loom Design** (`vessel-vendor`, our own demo vendor). This is a self-hosted
+   site, not a third-party service. The vault filled its login, but Agent Vault's
+   own detector reported `reason: "nothing recognized on the page"`; the
+   confirmation screenshot came from our page, which is circular. It is not
+   representative and is not a claim. The screenshots remain in
+   `web/public/screens/` only as an audit trail of the attempt.
+2. **Hacker News** (`news.ycombinator.com`), a real third-party site with a
+   classic username/password login and no MFA. The account was created and its
+   login stored in Agent Vault; the vault ran the fill through the proxy
+   (`deployments/agentVault-hn.json`). After submit, Hacker News refused the
+   automated session with its own **“Validation required”** anti-bot page, so
+   there was no signed-in page to show. No compliant real-site confirmation was
+   obtained. Evidence: [login page](web/public/screens/agentvault-hn-login.png),
+   [login stored in the vault](web/public/screens/agentvault-hn-stored.png),
+   [the site's refusal](web/public/screens/agentvault-hn-validation.png),
+   [machine-readable result](deployments/agentVault-hn.json).
 
-| Evidence | Result |
-|---|---|
-| Before fill | [login page](web/public/screens/agentvault-login.png) |
-| After fill | [solid black — Agent Vault redaction](web/public/screens/agentvault-after-fill.png) |
-| Site's own confirmation | [Loom Design account/receipt](web/public/screens/agentvault-site-confirmation.png) |
-| Policy | 90 → `OverCap`; 80 → allowed |
-| Credentials | no password/card in repo, logs or DB; no DB exists; agent saw only `login_username` / `login_password` token names |
-| x402 | `/api/agent/bill` returned **200**, upstream **402**, price **0.07426 USDT** |
-
-**Disclosure:** the site is self-hosted for the demo, not a third-party service.
-The site-confirmation screenshot was captured in a separate browser because
-Agent Vault blacks out screenshots after the first fill by design. The x402
-delivery served is the previously settled real Airtel 100 NGN bill; this flow
-gets the live price and receipt, but **no new x402 settlement** was created.
+**We do not claim the Agent Vault track.** The x402 price path is still real and
+disclosed above: `/api/agent/bill` returned **200**, upstream **402**, price
+**0.07426 USDT**, and the delivery served is the previously settled real Airtel
+100 NGN bill; **no new x402 settlement** was created for this flow.
 
 ---
 
@@ -329,4 +338,4 @@ The new Pot was funded from the recovered cNGN; it did not need a second corrido
 
 Owner, member, vendor, and payee are **generated demo keys**, not real people. The owner key is separate from the agent key; no private key is committed. The vendor and payee are not independent users; the onchain paths and policy boundaries are real.
 
-**Time check:** submissions close Mon 7 Dec 09:00 GMT. All four tracks have a demo path; Agent Vault reuses the existing x402 settlement, disclosed below. Next is the 90-second video.
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. Three tracks have a demo path; the Agent Vault attempt is recorded above and is **not claimed**, and the x402 delivery disclosure stands. Next is the 90-second video.

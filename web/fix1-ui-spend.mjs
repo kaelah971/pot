@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+import fs from 'fs';
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+const p=await b.newPage({viewport:{width:1100,height:1000}});
+await p.goto('https://pot-delta-sooty.vercel.app',{waitUntil:'networkidle',timeout:60000});await p.waitForTimeout(4000);
+await p.getByRole('button',{name:/Renew the domain/}).click();
+await p.getByText(/Paid 20 cNGN/).waitFor({timeout:180000});await p.waitForTimeout(1500);
+const body=await p.locator('body').innerText();const m=body.match(/0x[0-9a-fA-F]{64}/g)||[];
+await p.screenshot({path:'../.fix1-ui-spend.png',fullPage:true});
+fs.writeFileSync('../deployments/fix1-ui-spend.json',JSON.stringify({button:'Renew the domain',amount:'20000000',hash:m[0]||null,body:body.slice(0,1200)},null,2));
+console.log('hash',m[0]||null);console.log(body.slice(0,600));await b.close();
