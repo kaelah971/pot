@@ -343,5 +343,44 @@
     "potAfterSeed": "180000000",
     "cardSpentAfterSeed": "430000000",
     "cardRemainingAfterSeed": "70000000"
+  },
+  "vessel": {
+    "pot": "0xdf97446ccb8dd646ee603a5fad685376258606d9",
+    "owner": "0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56",
+    "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+    "deployTx": "0x47bd1c76cbc255eff16e13ad92c906a2ef904676691d3661b140a5b2e17f3876",
+    "blockNumber": 84558608
+  },
+  "self": {
+    "status": "agent registration started on Celo mainnet; human Self scan pending",
+    "network": "mainnet",
+    "chainId": 42220,
+    "registry": "0xaC3DF9ABf80d0F5c020C06B04Cced27763355944",
+    "sessionAgentAddress": "0xBA0e2e0C347DEf9B0948dC7f3228b4a1f28C2422",
+    "agentId": null,
+    "endpoints": {
+      "spend": "POST /api/agent/spend",
+      "bill": "POST /api/agent/bill"
+    },
+    "unsigned": {
+      "spend": {
+        "http": 401,
+        "error": "self_agent_required",
+        "detail": "Missing agent authentication headers"
+      },
+      "bill": {
+        "http": 401,
+        "error": "self_agent_required",
+        "detail": "Missing agent authentication headers"
+      }
+    },
+    "authenticated": {
+      "served": false,
+      "reason": "awaiting human scan/export; not claimed"
+    },
+    "x402": {
+      "price": false,
+      "delivery": "existing real AbaPay Airtel 100 NGN receipt 0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8 is only served after verification; no new bill paid"
+    }
   }
 }

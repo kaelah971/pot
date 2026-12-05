@@ -6,7 +6,7 @@ You are picking up an existing project with three days left. Read this whole thi
 
 ## The project
 
-**Pot** — an agent that runs a small company's money. It holds the team's money, buys what the team needs inside rules the owner set, asks permission when it's outside those rules, and runs payday.
+**Vessel** — an agent that runs a small company's money. It holds the team's money, buys what the team needs inside rules the owner set, asks permission when it's outside those rules, and runs payday.
 
 **Hackathon:** Agents Open for Business (Celo). **Deadline: Mon 7 Dec 2026, 09:00 GMT. Submit Sunday night.**
 

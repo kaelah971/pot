@@ -1,4 +1,6 @@
-# Pot
+# Vessel
+
+> Vessel is the product; `Pot` is the on-chain contract.
 
 **An agent that runs a small company's money.**
 
@@ -22,7 +24,7 @@ Built for **Agents Open for Business** (Celo, 20 Nov – 7 Dec 2026).
 
 ## The one-liner
 
-> A card is for buying things. Payday is for paying people. Same pot, same agent, same record.
+> A card is for buying things. Payday is for paying people. Same Vessel, same agent, same record.
 
 ---
 
@@ -32,10 +34,10 @@ Built for **Agents Open for Business** (Celo, 20 Nov – 7 Dec 2026).
 |---|---|---|
 | **Altana Smart Agentic Wallets** | $750 + 25k XP / $250 + 10k XP | the agent's spending authority is an Altana session key: cap, contract allowlist, expiry, revoked in one tx |
 | **Stablecoin Corridors** (Textile FX) | $1,000 / $600 / $400 | tagged Textile conversion in the funding flow; cNGN reaches a recipient outside the team |
-| **Self Agent ID** | $700 / $300 | the pot refuses any agent without a verified unique human behind it, and identity sets the limit |
+| **Self Agent ID** | $700 / $300 | the Vessel refuses any agent without a verified unique human behind it; the unsigned 401 is proven, the signed 200 is pending |
 | **Agent Vault** | $700 / $300 | the agent signs in and checks out on a real website; it never sees the card or password |
 
-A project may enter all four and win up to two, one placement per track. **We enter all four.**
+A project may enter all four and win up to two, one placement per track. **Altana, Corridors and Agent Vault are claimed; Self is claimed only if the signed 200 is captured.**
 
 ---
 
@@ -52,7 +54,74 @@ Everything else can be fixed later. Those four cannot.
 
 ---
 
-## Status
+## Vessel — current demo
+
+**Vessel is the product; `Pot` is the on-chain contract.**
+
+**https://pot-delta-sooty.vercel.app**
+
+| Item | Value |
+|---|---|
+| Vessel (Pot #3) | `0xdf97446ccb8dd646ee603a5fad685376258606d9` |
+| Owner | `0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56` |
+| Agent | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` |
+| Deploy | [`0x47bd1c76cbc255eff16e13ad92c906a2ef904676691d3661b140a5b2e17f3876`](https://celoscan.io/tx/0x47bd1c76cbc255eff16e13ad92c906a2ef904676691d3661b140a5b2e17f3876) |
+| Balance | **80 cNGN** after the story |
+| Card | 100 cNGN / 30 days; 80 remaining |
+| Payday | 30 cNGN to Contractor; cap 200 |
+| Tests | 19/19 Foundry tests pass |
+
+### Clean story — exactly once
+
+| Beat | Result | Tx |
+|---|---|---|
+| Fund | 220 cNGN from vendor (200 requested + 20 reserve) | [`0x2f0a8035…98c9db`](https://celoscan.io/tx/0x2f0a80358fd5c5c24fe7f4b19cfa02497aa17ed5a0a67d5395da97559998c9db) |
+| a | spend 20, memo `domain-renewal` | [`0xd19bfc0b…dcda66`](https://celoscan.io/tx/0xd19bfc0b6be5d42f8cc8ad272abd43c8bb96192cdd8ccbcf15b29c175bdcda66) |
+| b | spend 90, memo `design-tool` → **OverCap** | [`0x023fc10a…c4d92`](https://celoscan.io/tx/0x023fc10aad576a1d4d2a43f5bace065cba59e3d6d9827bb883ed0d545f7c4d92) |
+| c | request 90, memo `design-tool` | [`0x44129133…363d`](https://celoscan.io/tx/0x44129133c5782d639bfbcaad6070c1dffbae03124f0f7e3fbfb59af1fc59363d) |
+| d | owner approve | [`0xd6ec8473…ade3`](https://celoscan.io/tx/0xd6ec847306671d8439f14897b7df9854edb2f9695c63dbb9f81872102ec6ade3) |
+| d | agent retry, paid once | [`0xa6a52eab…80a1`](https://celoscan.io/tx/0xa6a52eaba08499fd51b645c59dba05352afd5385a574395b26db7248680080a1) |
+| e | payday 30 to Contractor | [`0xeaf96187…5435`](https://celoscan.io/tx/0xeaf961871b860835e1f1d44136944c454310f57f7842cf58849453a4a3895435) |
+| f | unsigned Self agent asks to spend | **401 `self_agent_required`**, no tx |
+
+The 90 cNGN refusal is genuine arithmetic: **90 > 80**. No seeded spend and no internal
+memo labels. Event count on Pot #3: `Deposited 1, CardSet 1, VendorSet 1,
+PaydayCapSet 1, PayeeSet 1, Spent 1, ApprovalRequested 1, Approved 1, Retried 1, Paid 1`.
+Final invariant: **pot balance 80 ≥ card remaining 80**.
+
+The 20 cNGN reserve is the only deviation from “fund 200”: the requested 200 plus 20 keeps
+the invariant true at the final frame, because 200 − 20 − 90 − 30 = 60 < 80.
+
+### Self Agent ID gate
+
+`POST /api/agent/spend` and `POST /api/agent/bill` verify a signed Self Agent ID request
+against the Celo registry `0xaC3DF9ABf80d0F5c020C06B04Cced27763355944`. Unsigned callers get
+**401 `self_agent_required`** with no price and no service. The UI includes that unsigned
+branch.
+
+Self Agent ID decides which agents get served, paid or limited, with payments through x402.
+
+**Proven:** the unsigned 401 on both endpoints. **Not yet proven:** the signed 200 + price,
+because the human Self scan/export had not completed at the time of writing. The registration
+session is on Celo mainnet (`0xBA0e2e0C347DEf9B0948dC7f3228b4a1f28C2422`); the signed branch
+is not claimed until it is captured.
+
+### UI
+
+| Page | Screenshot |
+|---|---|
+| Team / activity / Self gate | ![Team](web/public/screens/team.png) |
+| Approval | ![Approval](web/public/screens/approve-paid.png) |
+| Payday | ![Payday](web/public/screens/payday-paid.png) |
+| Phone (Vercel) | ![Phone](web/public/screens/vercel-phone.png) |
+
+All UI writes use one `tagged()` helper and carry `celo_ea3016c702c6`. The phone view at
+390×844 loads with **zero console errors**; clicking the deliberate 401 branch logs the
+expected browser 401 resource message.
+
+---
+
+## History — Pot #2 and earlier
 
 **Ownership fixed. Refusal flow proven. Altana + a real AbaPay bill delivered. Three-page UI live on Vercel.**
 
@@ -200,39 +269,6 @@ Altana wallet; 300 could not be moved without inventing funds. AbaPay's asset
 list has no cNGN, hence the USDT bill and USDT cap. The Altana wallet now holds
 0.026672 USDT. Later, **180 cNGN was restored to the Pot** for the UI demo and
 17.299671 was left in the Altana wallet.
-
-### UI — live on Vercel
-
-**https://pot-delta-sooty.vercel.app**
-
-Next.js App Router + Tailwind. No component library. Keys are server-side in
-API routes. Activity is read from Pot events, not a database.
-
-| Page | Screenshot |
-|---|---|
-| Team / activity | ![Team](web/public/screens/team.png) |
-| Approval | ![Approval](web/public/screens/approve-paid.png) |
-| Payday | ![Payday](web/public/screens/payday-paid.png) |
-| Phone (Vercel) | ![Phone](web/public/screens/vercel-phone.png) |
-
-The Pot was restored to **180 cNGN** before UI work. A prior-month **230 cNGN
-hosting spend** was seeded (the demo vendor returned 230 to the Pot first, so
-the Pot stayed at 180) to make the 90 cNGN design renewal genuinely over the
-500 cNGN card's remaining balance.
-
-**UI actions, on mainnet**
-
-- Allowed spend, 20 cNGN: [`0x36ca21093cfaab97709c13ce8fe1ea6ab258bd6fad71bc2d1db711f220ea03d0`](https://celoscan.io/tx/0x36ca21093cfaab97709c13ce8fe1ea6ab258bd6fad71bc2d1db711f220ea03d0)
-- Over-cap **reverted** spend, 90 cNGN: [`0x5539f82e4900d4357966a0c955dc341a9194589f6b475a3010dd81312c83f3c3`](https://celoscan.io/tx/0x5539f82e4900d4357966a0c955dc341a9194589f6b475a3010dd81312c83f3c3) — `OverCap`
-- Refused request filed: [`0x68e93f8d83ea81b45b8a6791b02a84d2616bc7012461f1827973ed3c9c101300`](https://celoscan.io/tx/0x68e93f8d83ea81b45b8a6791b02a84d2616bc7012461f1827973ed3c9c101300)
-- Owner approve: [`0xb07ef732f009566240c74c4b76f1277f3a68e469993c4442e5e2fbfc0838b3e6`](https://celoscan.io/tx/0xb07ef732f009566240c74c4b76f1277f3a68e469993c4442e5e2fbfc0838b3e6)
-- Agent retry, paid once: [`0x330b34026abf256e040d780f00a718204fc56a2cd9d0dc238c75ffbf1fda3716`](https://celoscan.io/tx/0x330b34026abf256e040d780f00a718204fc56a2cd9d0dc238c75ffbf1fda3716)
-- Payday, 30 cNGN: [`0xd813dafc23c6eb563cd722e79be11f8d7fad4b14b46252858c2f56c9a80c70c7`](https://celoscan.io/tx/0xd813dafc23c6eb563cd722e79be11f8d7fad4b14b46252858c2f56c9a80c70c7)
-
-The team screenshot shows a second, intentionally refused 90 cNGN attempt
-(the request remains pending). The approval screenshot is the first refusal,
-now paid. **Every UI write goes through one `tagged()` helper and carries
-`celo_ea3016c702c6`.** The page loaded at 390×844 with **zero console errors**.
 
 ### Legacy corridor evidence
 

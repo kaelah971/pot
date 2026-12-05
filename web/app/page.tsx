@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import SelfGateButton from "@/components/self-gate-button";
 
 type State = any;
 
@@ -46,7 +47,7 @@ export default function TeamPage() {
           <h1 className="text-4xl font-black">{state.balance}</h1>
           <span className="pb-1 text-sm font-semibold">cNGN</span>
         </div>
-        <p className="mt-1 text-sm text-black/60">Pot <span className="mono">{state.pot}</span> · live from Celo</p>
+        <p className="mt-1 text-sm text-black/60">Vessel · <span className="mono">Pot contract {state.pot}</span> · live from Celo</p>
       </section>
 
       <section className="rounded-lg border border-black/10 bg-white p-5">
@@ -61,7 +62,7 @@ export default function TeamPage() {
           <div className="rounded bg-black/[0.03] p-3"><p className="text-black/50">Remaining</p><p className="text-xl font-bold">{state.card.remaining}</p></div>
           <div className="rounded bg-black/[0.03] p-3"><p className="text-black/50">Spent</p><p className="text-xl font-bold">{state.card.spent}</p></div>
         </div>
-        <p className="mt-3 text-sm text-black/60">Vendor allowlist: <span className="font-semibold text-black">{state.card.allowed ? "Demo vendor" : "not allowed"}</span></p>
+        <p className="mt-3 text-sm text-black/60">Vendor allowlist: <span className="font-semibold text-black">{state.card.allowed ? "Domain & tools" : "not allowed"}</span></p>
         <div className="mt-5 flex flex-wrap gap-3">
           <button onClick={() => run("domain")} disabled={!!busy} className="rounded bg-black px-4 py-3 text-sm font-semibold text-white disabled:opacity-40">{busy === "domain" ? "Paying…" : "Renew the domain · 20"}</button>
           <button onClick={() => run("design")} disabled={!!busy} className="rounded border border-black/20 bg-white px-4 py-3 text-sm font-semibold disabled:opacity-40">{busy === "design" ? "Trying…" : "Renew the design tool · 90"}</button>
@@ -71,10 +72,16 @@ export default function TeamPage() {
         {result && !result.ok && result.error && <div className="mt-4 rounded border border-red-400 bg-red-50 p-3 text-sm text-red-900"><p className="text-base font-bold">Refused onchain: {result.error}</p><p className="mt-1">{result.amount} cNGN is over the card’s remaining {state.card.remaining} cNGN. No funds moved.</p><a href={`https://celoscan.io/tx/${result.hash}`} target="_blank" className="mono break-all">{result.hash}</a>{result.requestId && <p className="mt-2"><Link href={`/approve/${result.requestId}`} className="font-semibold">Owner approval needed →</Link></p>}</div>}
       </section>
 
+      <section className="rounded-lg border border-black/10 bg-white p-5">
+        <p className="text-xs font-semibold uppercase tracking-widest text-black/50">Self Agent ID gate</p>
+        <p className="mt-1 text-sm text-black/60">No Self ID, no price, no service. This is the unsigned branch.</p>
+        <SelfGateButton />
+      </section>
+
       <section>
-        <div className="flex items-baseline justify-between"><h2 className="text-lg font-bold">Activity</h2><span className="text-xs text-black/50">Pot events only · no database</span></div>
+        <div className="flex items-baseline justify-between"><h2 className="text-lg font-bold">Activity</h2><span className="text-xs text-black/50">Vessel events · no database</span></div>
         <div className="mt-3 divide-y divide-black/10 rounded-lg border border-black/10 bg-white">
-          {state.activity.length === 0 && <p className="p-4 text-sm text-black/50">No Pot events yet.</p>}
+          {state.activity.length === 0 && <p className="p-4 text-sm text-black/50">No Vessel events yet.</p>}
           {state.activity.map((a: any) => (
             <div key={a.id} className="p-4">
               <div className="flex items-start justify-between gap-4"><p className="text-sm font-semibold">{a.title}</p>{a.amount && <p className="text-sm font-bold">{a.amount} cNGN</p>}</div>

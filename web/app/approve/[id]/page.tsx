@@ -27,7 +27,7 @@ export default async function ApprovePage({ params }: { params: Promise<{ id: st
       <section className="rounded-lg border border-black/10 bg-white p-5">
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div><dt className="text-black/50">Who</dt><dd className="font-semibold">Sam · {req.member}</dd></div>
-          <div><dt className="text-black/50">What</dt><dd className="font-semibold">Demo vendor · {req.to}</dd></div>
+          <div><dt className="text-black/50">What</dt><dd className="font-semibold">Domain & tools · {req.to}</dd></div>
           <div><dt className="text-black/50">Memo</dt><dd className="font-semibold">{req.memo}</dd></div>
           <div><dt className="text-black/50">Status</dt><dd className="font-semibold">{req.executed ? "paid" : req.approved ? "approved, waiting for agent" : "waiting for owner"}</dd></div>
         </dl>

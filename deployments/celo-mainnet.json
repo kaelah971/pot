@@ -27,16 +27,18 @@
     "erc8004": "https://8004scan.io/agents/celo/10254"
   },
   "balances": {
-    "potCNGN": "40000000",
+    "potCNGN": "80000000",
+    "previousPot2CNGN": "40000000",
     "altanaCNGN": "17299671",
     "x402PayeeCNGN": "10000000",
-    "vendorCNGN": "1210000000",
-    "payeeCNGN": "175255518",
+    "vendorCNGN": "1100000000",
+    "payeeCNGN": "205255518",
     "altanaUSDT": "26672",
     "agentCNGN": "0",
     "oldPotCNGN": "0",
-    "agentCELO": "48.0860982426153",
-    "ownerCELO": "1.3808655",
+    "agentCELO": "47.94598657112564596",
+    "ownerCELO": "0.9875592675",
+    "vendorCELO": "0.1539881525",
     "altanaAdminCELO": "1.5720228250653276"
   },
   "migration": {
@@ -366,52 +368,22 @@
     "pages": [
       "/",
       "/approve/[id]",
-      "/payday"
+      "/payday",
+      "/api/agent/spend",
+      "/api/agent/bill"
     ],
-    "potBeforeUi": "180000000",
-    "potAfterUi": "40000000",
+    "pot": "0xdf97446ccb8dd646ee603a5fad685376258606d9",
+    "balance": "80000000",
     "card": {
-      "cap": "500",
-      "spent": "450",
-      "remaining": "50",
+      "cap": "100",
+      "spent": "20",
+      "remaining": "80",
       "periodDays": 30
     },
-    "seed": {
-      "vendorGasTx": "0x40e813d619a99174d28abdcd2ac97e27eec4ae0dd2994aa1eb00e57201d6dbbf",
-      "transferTx": "0xa109f7f98c3e3f7b01c062ea018d48160ac25411b3373738b9a6edb2bdb61aec",
-      "spendTx": "0xd05c3cb806bac0a071316d7a00e67b6ea9642356e6d8d3b648ccd62258777c51",
-      "amount": "230000000",
-      "why": "A prior-month hosting spend makes the 90 cNGN design renewal genuinely over the 500 cap; the demo vendor returned the same 230 first so the Pot still starts UI at 180."
-    },
-    "allowedSpend": {
-      "action": "domain",
-      "amount": "20000000",
-      "tx": "0x36ca21093cfaab97709c13ce8fe1ea6ab258bd6fad71bc2d1db711f220ea03d0",
-      "status": "success"
-    },
-    "overCap": {
-      "action": "design",
-      "amount": "90000000",
-      "error": "OverCap",
-      "spendTx": "0x5539f82e4900d4357966a0c955dc341a9194589f6b475a3010dd81312c83f3c3",
-      "requestTx": "0x68e93f8d83ea81b45b8a6791b02a84d2616bc7012461f1827973ed3c9c101300",
-      "requestId": "0x4fd74ff6c95adf5a288ca7bf3ac2c2df2bdca5d61055f3c36de27bff5dfda1cc"
-    },
-    "approve": {
-      "approveTx": "0xb07ef732f009566240c74c4b76f1277f3a68e469993c4442e5e2fbfc0838b3e6",
-      "retryTx": "0x330b34026abf256e040d780f00a718204fc56a2cd9d0dc238c75ffbf1fda3716",
-      "payout": "90000000"
-    },
     "payday": {
-      "tx": "0xd813dafc23c6eb563cd722e79be11f8d7fad4b14b46252858c2f56c9a80c70c7",
-      "amount": "30000000",
-      "payee": "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d"
-    },
-    "secondRefusal": {
-      "spendTx": "0x08bbe6501a0d690076c0b14b6f6fc8eb26a9a7d6b20e2eec63e19145e0b5a621",
-      "requestTx": "0xf29b02b2590d0d433e7831288ef1dbf9a5d5e379370a682d4ad8cf195929e8f1",
-      "requestId": "0x821f9a127afb1c60acedbcf683bc002f313922e4412ff21b3d56de868046ed6e",
-      "status": "pending"
+      "amount": "30",
+      "spent": "30",
+      "cap": "200"
     },
     "screenshots": {
       "team": "web/public/screens/team.png",
@@ -419,14 +391,148 @@
       "payday": "web/public/screens/payday-paid.png",
       "phone": "web/public/screens/vercel-phone.png"
     },
+    "actions": {
+      "allowedSpend": "0xd19bfc0b6be5d42f8cc8ad272abd43c8bb96192cdd8ccbcf15b29c175bdcda66",
+      "overCap": "0x023fc10aad576a1d4d2a43f5bace065cba59e3d6d9827bb883ed0d545f7c4d92",
+      "request": "0x44129133c5782d639bfbcaad6070c1dffbae03124f0f7e3fbfb59af1fc59363d",
+      "approve": "0xd6ec847306671d8439f14897b7df9854edb2f9695c63dbb9f81872102ec6ade3",
+      "retry": "0xa6a52eaba08499fd51b645c59dba05352afd5385a574395b26db7248680080a1",
+      "payday": "0xeaf961871b860835e1f1d44136944c454310f57f7842cf58849453a4a3895435"
+    },
     "verification": {
       "phone": "390x844",
-      "consoleErrors": 0,
-      "vercelApi": "200"
+      "consoleErrorsOnLoad": 0,
+      "unsignedSelf": 401
+    }
+  },
+  "currentAddress": "0xdf97446ccb8dd646ee603a5fad685376258606d9",
+  "vessel": {
+    "product": "Vessel",
+    "contract": "Pot",
+    "address": "0xdf97446ccb8dd646ee603a5fad685376258606d9",
+    "owner": "0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56",
+    "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+    "deployTx": "0x47bd1c76cbc255eff16e13ad92c906a2ef904676691d3661b140a5b2e17f3876",
+    "blockNumber": 84558608,
+    "funding": {
+      "vendorApproveTx": "0x034782cddabad3d7ac5cd32bc5228cd8d4db6e4bb7e4ca22925a313ca7213cb0",
+      "vendorDepositTx": "0x2f0a80358fd5c5c24fe7f4b19cfa02497aa17ed5a0a67d5395da97559998c9db",
+      "amount": "220000000",
+      "note": "200 requested plus a 20 reserve so pot balance >= card remaining after the final 30 payday."
     },
-    "tags": {
-      "uiWrites": "Every UI write goes through tagged(); all UI tx hashes above carry celo_ea3016c702c6.",
-      "restore": "Altana execute restore carries altana,celo_ea3016c702c6 (parsed by the Altana SDK)."
+    "config": {
+      "member": "0x08737edBC879D641B0Fdb687C36125eD6199C9a6",
+      "vendor": "0x46e907cf4695797F3e41300Aa9505F797D5Ce962",
+      "vendorLabel": "Domain & tools",
+      "payee": "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d",
+      "payeeLabel": "Contractor",
+      "cardCap": "100000000",
+      "periodDays": 30,
+      "paydayCap": "200000000",
+      "txs": {
+        "card": "0x78fc2087783a1bbf415c7ab6a1bd84ad0cf975c6b0f5c857925a4b78d4496f53",
+        "vendor": "0x95f24cb72d896f714de6a5040044e8372b06149e57c824c7223dafb5c68b7d68",
+        "paydayCap": "0xb429420a6ca3184021e9f923baa7967fc3daf017822430fba5e7882aab1e239e",
+        "payee": "0xd0e71ad919ed0cd5eaff397b09ec3055ef41a219f330030d839f7aae7670cb3d"
+      }
+    },
+    "story": {
+      "allowedSpend": {
+        "tx": "0xd19bfc0b6be5d42f8cc8ad272abd43c8bb96192cdd8ccbcf15b29c175bdcda66",
+        "amount": "20000000",
+        "memo": "domain-renewal",
+        "potAfter": "200000000",
+        "remainingAfter": "80000000"
+      },
+      "overCap": {
+        "tx": "0x023fc10aad576a1d4d2a43f5bace065cba59e3d6d9827bb883ed0d545f7c4d92",
+        "amount": "90000000",
+        "memo": "design-tool",
+        "error": "OverCap",
+        "potUnchanged": "200000000",
+        "remainingUnchanged": "80000000"
+      },
+      "request": {
+        "tx": "0x44129133c5782d639bfbcaad6070c1dffbae03124f0f7e3fbfb59af1fc59363d",
+        "id": "0x36516fd41f31d690395de6f75de08bffc49079e9ddfbe696adabb345f04dbb70"
+      },
+      "approve": {
+        "tx": "0xd6ec847306671d8439f14897b7df9854edb2f9695c63dbb9f81872102ec6ade3"
+      },
+      "retry": {
+        "tx": "0xa6a52eaba08499fd51b645c59dba05352afd5385a574395b26db7248680080a1",
+        "potAfter": "110000000",
+        "remaining": "80000000"
+      },
+      "payday": {
+        "tx": "0xeaf961871b860835e1f1d44136944c454310f57f7842cf58849453a4a3895435",
+        "amount": "30000000",
+        "memo": "contractor-payday",
+        "potAfter": "80000000"
+      },
+      "selfGate": {
+        "endpoint": "POST /api/agent/spend",
+        "unsigned": {
+          "status": 401,
+          "error": "self_agent_required"
+        },
+        "authenticated": "pending human Self scan at time of writing"
+      }
+    },
+    "invariant": {
+      "potBalance": "80000000",
+      "cardRemaining": "80000000",
+      "holds": true
+    },
+    "events": {
+      "AgentSet": 1,
+      "Deposited": 1,
+      "CardSet": 1,
+      "VendorSet": 1,
+      "PaydayCapSet": 1,
+      "PayeeSet": 1,
+      "Spent": 1,
+      "ApprovalRequested": 1,
+      "Approved": 1,
+      "Retried": 1,
+      "Paid": 1
+    },
+    "memos": [
+      "domain-renewal",
+      "design-tool",
+      "contractor-payday"
+    ]
+  },
+  "self": {
+    "status": "agent registration started on Celo mainnet; human Self scan pending",
+    "network": "mainnet",
+    "chainId": 42220,
+    "registry": "0xaC3DF9ABf80d0F5c020C06B04Cced27763355944",
+    "sessionAgentAddress": "0xBA0e2e0C347DEf9B0948dC7f3228b4a1f28C2422",
+    "agentId": null,
+    "endpoints": {
+      "spend": "POST /api/agent/spend",
+      "bill": "POST /api/agent/bill"
+    },
+    "unsigned": {
+      "spend": {
+        "http": 401,
+        "error": "self_agent_required",
+        "detail": "Missing agent authentication headers"
+      },
+      "bill": {
+        "http": 401,
+        "error": "self_agent_required",
+        "detail": "Missing agent authentication headers"
+      }
+    },
+    "authenticated": {
+      "served": false,
+      "reason": "awaiting human scan/export; not claimed"
+    },
+    "x402": {
+      "price": false,
+      "delivery": "existing real AbaPay Airtel 100 NGN receipt 0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8 is only served after verification; no new bill paid"
     }
   }
 }

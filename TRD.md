@@ -1,4 +1,6 @@
-# Pot — Technical Requirements
+# Vessel — Technical Requirements
+
+> Vessel is the product; `Pot` is the on-chain contract.
 
 **Version** 1.0 · **Target** Celo mainnet 42220 · **Window** 20 Nov – 7 Dec 2026, 09:00 GMT
 
@@ -6,7 +8,7 @@
 
 ## 1. Scope
 
-One team. One pot. One spend card. One refusal-and-approval. One payday recipient. Bills as a bonus flow. Revocation.
+One team. One Vessel. One spend card. One refusal-and-approval. One payday recipient. Bills as a bonus flow. Revocation.
 
 Anything not listed in §2 is out of scope and must be declined by name in the README ("not in this version").
 

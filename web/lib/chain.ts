@@ -7,7 +7,7 @@ import { celo } from "viem/chains";
 import { potAbi } from "./abi";
 import { TAG, withTag, readTag } from "./tag";
 
-export const POT = (process.env.POT_ADDRESS || "0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1") as `0x${string}`;
+export const POT = (process.env.POT_ADDRESS || "0xdf97446ccb8dd646ee603a5fad685376258606d9") as `0x${string}`;
 export const MEMBER = (process.env.MEMBER_ADDRESS || "0x08737edBC879D641B0Fdb687C36125eD6199C9a6") as `0x${string}`;
 export const VENDOR = (process.env.VENDOR_ADDRESS || "0x46e907cf4695797F3e41300Aa9505F797D5Ce962") as `0x${string}`;
 export const PAYEE = (process.env.PAYEE_ADDRESS || "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d") as `0x${string}`;
@@ -40,8 +40,8 @@ function labels(addr: string) {
   const a = addr.toLowerCase();
   const map: Record<string, string> = {
     [MEMBER.toLowerCase()]: "Sam",
-    [VENDOR.toLowerCase()]: "Demo vendor",
-    [PAYEE.toLowerCase()]: "Demo contractor",
+    [VENDOR.toLowerCase()]: "Domain & tools",
+    [PAYEE.toLowerCase()]: "Contractor",
     "0x9ebdeb2b8a0d1cd3abfca49d78ffa281de02aaf6": "Agent",
     "0xca9774d53057950dbb210f0218ff72b4ef69cd56": "Ada",
     "0x5aeadd9da2ba4cee68bb489036ffb6851d09a22d": "Altana wallet",
@@ -107,7 +107,7 @@ export async function getActivity(): Promise<ActivityItem[]> {
     } else if (log.eventName === "Retried") {
       items.push({ ...base, kind: "payout", title: "Approved payout", detail: `request ${a.id.slice(0, 10)}…`, actor: "Ada → Agent", requestId: a.id });
     } else if (log.eventName === "Deposited") {
-      items.push({ ...base, kind: "funding", title: "Pot funded", detail: labels(a.by), amount: cngn(a.amount), actor: "Depositor" });
+      items.push({ ...base, kind: "funding", title: "Vessel funded", detail: labels(a.by), amount: cngn(a.amount), actor: "Depositor" });
     }
   }
   return items.sort((x, y) => Number(y.blockNumber) - Number(x.blockNumber)).slice(0, 40);
@@ -187,7 +187,7 @@ export async function getRequest(id: string) {
 
 export async function runPayday() {
   const amount = 30n * UNIT;
-  const data = encodeFunctionData({ abi: potAbi, functionName: "pay", args: [PAYEE, amount, memo("payday-demo")] });
+  const data = encodeFunctionData({ abi: potAbi, functionName: "pay", args: [PAYEE, amount, memo("contractor-payday")] });
   const result = await sendTagged("agent", data);
   return { ok: result.status === "success", hash: result.hash, amount: cngn(amount), error: result.status === "success" ? null : await revertReason(data) };
 }

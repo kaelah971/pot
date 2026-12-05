@@ -1,4 +1,4 @@
-# Pot — Product
+# Vessel — Product
 
 ## One line
 
@@ -26,7 +26,7 @@ The tools that fix this abroad — Brex, Ramp, TeamPot on Tempo — assume a US 
 
 ## The idea
 
-Give the team a pot, give each person a card, and let an **agent** do the buying.
+Give the team a Vessel, give each person a card, and let an **agent** do the buying.
 
 - The card is a limit plus a list of who you're allowed to pay. It is enforced onchain, so the agent cannot break it even if it tries.
 - Inside the card, the agent spends with no approval and no card number exposed.
@@ -41,7 +41,7 @@ Give the team a pot, give each person a card, and let an **agent** do the buying
 
 | Person | Role | What they do in the app |
 |---|---|---|
-| **Ada** | Owner | Funds the pot, sets cards, approves exceptions, runs payday |
+| **Ada** | Owner | Funds the Vessel, sets cards, approves exceptions, runs payday |
 | **Sam** | Team member | Tells their agent what to buy. Never sees a card form |
 | **Tunde** | Contractor | Gets paid on payday, in local currency, with a receipt |
 
@@ -58,7 +58,7 @@ Ada is the buyer of this product. Sam is why it works. Tunde is why it's not jus
 | When a human appears | over cap, or unlisted vendor | over run cap |
 | Produced | receipt + who authorised it | receipt + who authorised it |
 
-Same pot. Same agent. Same ledger.
+Same Vessel. Same agent. Same ledger.
 
 ---
 
@@ -66,7 +66,7 @@ Same pot. Same agent. Same ledger.
 
 ### 1. Setup (once, five minutes)
 
-1. Ada creates the team and funds the pot.
+1. Ada creates the team and funds the Vessel.
 2. She adds Sam and sets a card: ₦40,000/month, allowed vendors = domain registrar, design tool, bills.
 3. She adds Tunde as a payee: amount, currency, payday.
 
@@ -79,7 +79,7 @@ Same pot. Same agent. Same ledger.
 ### 3. A refused spend
 
 7. The agent tries the design tool at ₦55,000. Over the cap.
-8. The chain refuses the payment. Nothing leaves the pot.
+8. The chain refuses the payment. Nothing leaves the Vessel.
 9. Ada gets a request: who, what, how much, why it was refused.
 10. She approves. The agent retries. It goes through.
 11. The ledger shows that Ada authorised it — not the agent.
@@ -99,7 +99,7 @@ Same pot. Same agent. Same ledger.
 ### 6. Payday
 
 18. Friday. Ada presses Run payday.
-19. The agent pays each person from the pot, converting into their local currency where needed.
+19. The agent pays each person from the Vessel, converting into their local currency where needed.
 20. Everyone gets a receipt. Ada gets one summary line: three people, total, timestamp.
 
 ### 7. Revoke
@@ -165,7 +165,7 @@ Seven beats, one story: **the machine works until it shouldn't, then a human dec
 
 - **Per payday run:** 0.5% of the run, capped.
 - **Per active card:** a flat monthly fee.
-- **Float:** the pot holds local stablecoin; revenue from the spread is a later question, not the pitch.
+- **Float:** the Vessel holds local stablecoin; revenue from the spread is a later question, not the pitch.
 
 Comparable pricing: Brex and Ramp make most of their money on interchange, which we can't access without card issuance. Charge the run and the seat instead.
 

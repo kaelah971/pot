@@ -1,4 +1,6 @@
-# Pot — Architecture
+# Vessel — Architecture
+
+> Vessel is the product; `Pot` is the on-chain contract.
 
 ## 1. Shape
 

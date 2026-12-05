@@ -12,7 +12,7 @@ export default async function PaydayPage() {
       <div>
         <p className="text-xs font-semibold uppercase tracking-widest text-black/50">Payday</p>
         <h1 className="mt-1 text-3xl font-black">Pay the people.</h1>
-        <p className="mt-1 text-sm text-black/60">One allowlisted payee, paid directly from the Pot in cNGN.</p>
+        <p className="mt-1 text-sm text-black/60">One allowlisted payee, paid directly from Vessel in cNGN.</p>
       </div>
       <section className="rounded-lg border border-black/10 bg-white p-5">
         <div className="flex items-baseline justify-between">
@@ -22,7 +22,7 @@ export default async function PaydayPage() {
         <div className="mt-3 divide-y divide-black/10">
           <div className="flex items-center justify-between py-3">
             <div>
-              <p className="font-semibold">Demo contractor</p>
+              <p className="font-semibold">Contractor</p>
               <p className="mono text-xs text-black/50">{p.payee}</p>
             </div>
             <p className="font-bold">{p.amount} cNGN</p>
