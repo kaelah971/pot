@@ -69,6 +69,7 @@ Everything else can be fixed later. Those four cannot.
 | Balance | **80 cNGN** after the story |
 | Card | 100 cNGN / 30 days; 80 remaining |
 | Payday | 30 cNGN to Contractor; cap 200 |
+| Verification | Sourcify **exact_match** (`matchId 60952572`) |
 | Tests | 19/19 Foundry tests pass |
 
 ### Clean story — exactly once
@@ -103,7 +104,7 @@ Self Agent ID decides which agents get served, paid or limited, with payments th
 
 **Proven:** the unsigned 401 on both endpoints. **Not yet proven:** the signed 200 + price,
 because the human Self scan/export had not completed at the time of writing. The registration
-session is on Celo mainnet (`0xBA0e2e0C347DEf9B0948dC7f3228b4a1f28C2422`); the signed branch
+session is on Celo mainnet (`0x546356853F176ff85A88F3DaCd80516A9d7124Bb`); the signed branch
 is not claimed until it is captured.
 
 ### UI

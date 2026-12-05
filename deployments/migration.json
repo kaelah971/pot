@@ -349,14 +349,23 @@
     "owner": "0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56",
     "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
     "deployTx": "0x47bd1c76cbc255eff16e13ad92c906a2ef904676691d3661b140a5b2e17f3876",
-    "blockNumber": 84558608
+    "blockNumber": 84558608,
+    "configuredAt": "2026-12-05T08:59:01.607Z",
+    "configTx": {
+      "card": "0x78fc2087783a1bbf415c7ab6a1bd84ad0cf975c6b0f5c857925a4b78d4496f53",
+      "vendor": "0x95f24cb72d896f714de6a5040044e8372b06149e57c824c7223dafb5c68b7d68",
+      "paydayCap": "0xb429420a6ca3184021e9f923baa7967fc3daf017822430fba5e7882aab1e239e",
+      "payee": "0xd0e71ad919ed0cd5eaff397b09ec3055ef41a219f330030d839f7aae7670cb3d"
+    },
+    "fundApproveTx": "0x034782cddabad3d7ac5cd32bc5228cd8d4db6e4bb7e4ca22925a313ca7213cb0",
+    "fundTx": "0x2f0a80358fd5c5c24fe7f4b19cfa02497aa17ed5a0a67d5395da97559998c9db"
   },
   "self": {
-    "status": "agent registration started on Celo mainnet; human Self scan pending",
+    "status": "fresh registration session open on Celo mainnet; human Self scan pending",
     "network": "mainnet",
     "chainId": 42220,
     "registry": "0xaC3DF9ABf80d0F5c020C06B04Cced27763355944",
-    "sessionAgentAddress": "0xBA0e2e0C347DEf9B0948dC7f3228b4a1f28C2422",
+    "sessionAgentAddress": "0x546356853F176ff85A88F3DaCd80516A9d7124Bb",
     "agentId": null,
     "endpoints": {
       "spend": "POST /api/agent/spend",

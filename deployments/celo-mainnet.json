@@ -501,14 +501,20 @@
       "domain-renewal",
       "design-tool",
       "contractor-payday"
-    ]
+    ],
+    "verification": {
+      "sourcify": "exact_match",
+      "sourcifyUrl": "https://sourcify.dev/server/v2/contract/42220/0xdf97446ccb8dd646ee603a5fad685376258606d9",
+      "verifiedAt": "2026-12-05T08:30:24Z",
+      "matchId": "60952572"
+    }
   },
   "self": {
-    "status": "agent registration started on Celo mainnet; human Self scan pending",
+    "status": "fresh registration session open on Celo mainnet; human Self scan pending",
     "network": "mainnet",
     "chainId": 42220,
     "registry": "0xaC3DF9ABf80d0F5c020C06B04Cced27763355944",
-    "sessionAgentAddress": "0xBA0e2e0C347DEf9B0948dC7f3228b4a1f28C2422",
+    "sessionAgentAddress": "0x546356853F176ff85A88F3DaCd80516A9d7124Bb",
     "agentId": null,
     "endpoints": {
       "spend": "POST /api/agent/spend",
