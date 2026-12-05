@@ -133,5 +133,196 @@
       "vendorAfter": "1100000000",
       "fundsUnchanged": true
     }
+  },
+  "altana": {
+    "setAgentTx": "0x1718a24aa8619ed4cee3ec4655320dc7177f10dbdb1518a4ad0967a5a9e581d0",
+    "ownerFundingTx": "0x91b74ace516124a292b23c16b3bbb3146232390544d2fa64d65be2b2c01020e5",
+    "ownerFundingCelo": "22",
+    "ownerBalanceAfterFunding": "22401552292500000000",
+    "agentBalanceAfterFunding": "51489787727500000000",
+    "restoredAt": "2026-12-05T04:24:28.675Z",
+    "admin": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d",
+    "walletAddress": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d",
+    "topupTx": "0x1846edf92a2894bb33a7a3dc897e925941a72e35088c5a9b1fe2aed3791e876f",
+    "ownerCeloAfterTopup": "25401552292500000000",
+    "adminFundingTx": "0x28d6018a022fef94d9fbc02f5173c7f941349339256a34cd9632cd2c31dd8e55",
+    "ownerNonceIssue": "owner EOA nonce 8 cannot be used for Altana EIP-7702 auth nonce 0",
+    "grantAttribution": [],
+    "sessionPublicKey": "0x04d1d10442d545b897822f48b10e148bfe0ae519e8e4982c4895f33eebc981d2f30a4b994a4e9ed6736d35295fc362c05a902a260eb90b05f2e71968ebe5cec903",
+    "sessionKeyId": "0xf725494c54176d1ce114b7c6f18135fbbdf5321986222bb99e6f485dbd56e946",
+    "keyHash": "0x8f2ce7a5779a8e7cc4a63de619394dad06d8cd7857b85d0a73594f59e2db61a9",
+    "expiry": 1797049882,
+    "permissions": {
+      "calls": [
+        {
+          "to": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f"
+        },
+        {
+          "to": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e"
+        },
+        {
+          "to": "0x5df8aE2B963165b735B18Ca86B1ea448d2AA032C"
+        }
+      ],
+      "spend": [
+        {
+          "token": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f",
+          "limit": "200000000",
+          "period": "day"
+        },
+        {
+          "token": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "limit": "100000",
+          "period": "day"
+        }
+      ]
+    },
+    "grantTx": "0x507817eaf0f988ca7114df37be4b1ade0a85784db5ab5d75b963a0a69904520c",
+    "grantStatus": "granted",
+    "legs": [
+      {
+        "chainId": 42220,
+        "kind": "account",
+        "status": "CONFIRMED",
+        "transactionHash": "0x507817eaf0f988ca7114df37be4b1ade0a85784db5ab5d75b963a0a69904520c",
+        "blockNumber": "84544337"
+      },
+      {
+        "chainId": 42220,
+        "kind": "registry",
+        "status": "CONFIRMED",
+        "via": "bundled",
+        "transactionHash": "0x507817eaf0f988ca7114df37be4b1ade0a85784db5ab5d75b963a0a69904520c",
+        "blockNumber": "84544337"
+      }
+    ],
+    "agentIdentity": null,
+    "keystore": {
+      "keyType": 2,
+      "expiry": 1797049882,
+      "isSuperAdmin": false,
+      "keyCount": 2
+    },
+    "grantedAt": "2026-12-05T04:31:58.497Z",
+    "potSetPayeeTx": "0x903ac59700984d1b53f41871f5154d73f7ff82c5aa09c87532960b9e6efe3f06",
+    "potPayCngnTx": "0xd662606ae812be757dfd1db5341f09f36169d1a2191238d75b2beab0a7a982a7",
+    "cngnAmount": "207299671",
+    "usdtTransferTx": "0xb3b5ba6941aa8e5519db49f9d892013d0c9c59f459aed62e64b4eaa7b53fdf1d",
+    "usdtAmount": "100000",
+    "altanaCngnAfter": "207299671",
+    "altanaUsdtAfter": "100000",
+    "potCngnAfter": "0",
+    "fundedAt": "2026-12-05T04:32:34.526Z",
+    "bill": {
+      "attempt": 1,
+      "httpStatus": 200,
+      "url": "https://agents.abapays.com/api/pay/x402",
+      "body": {
+        "serviceID": "airtel",
+        "serviceCategory": "AIRTIME",
+        "network": "AIRTEL",
+        "billersCode": "08021234567",
+        "nairaAmount": 100,
+        "token": "USDT",
+        "blockchain": "CELO",
+        "wallet_address": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d"
+      },
+      "response": {
+        "success": true,
+        "status": "SUCCESS",
+        "purchased_code": null,
+        "units": null,
+        "request_id": "202612050534olza1uh0tmsu",
+        "tx_hash": "0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8"
+      },
+      "requestId": "202612050534olza1uh0tmsu",
+      "txHash": "0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8",
+      "status": "SUCCESS",
+      "paidAt": "2026-12-05T04:34:26.118Z"
+    },
+    "usdtTopupTx": "0xd1325fe755c6bc188356ac078d1c8eb2ec300039804d6a31731a8c2a2e2edbaf",
+    "usdtTopupAmount": "80000",
+    "altanaUsdtAfterTopup": "105740",
+    "billAttempts": [
+      {
+        "attempt": 1,
+        "httpStatus": 200,
+        "url": "https://agents.abapays.com/api/pay/x402",
+        "body": {
+          "serviceID": "mtn",
+          "serviceCategory": "AIRTIME",
+          "network": "MTN",
+          "billersCode": "08012345678",
+          "nairaAmount": 100,
+          "token": "USDT",
+          "blockchain": "CELO",
+          "wallet_address": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d"
+        },
+        "response": {
+          "success": false,
+          "status": "FAILED_VENDING",
+          "message": "The provider's network is a bit shaky right now — worth trying again shortly. Your funds are being refunded — you don't need to do anything.",
+          "tx_hash": "0x65bf1dcbe4b3d1d64b58ba2f39b0d9c6fe1c159e8f71af9681d99c615d410481"
+        },
+        "requestId": null,
+        "txHash": "0x65bf1dcbe4b3d1d64b58ba2f39b0d9c6fe1c159e8f71af9681d99c615d410481",
+        "status": "FAILED_VENDING",
+        "paidAt": "2026-12-05T04:33:11.332Z"
+      }
+    ],
+    "capProof": {
+      "allowed": {
+        "status": "CONFIRMED",
+        "tx": "0x1f5fad6df5a37cdb42ce1f6cafd1e0530db6336323806bc9e38d831b03c4bc5a",
+        "tag": {
+          "codes": {
+            "codes": [
+              "altana",
+              "celo_ea3016c702c6"
+            ]
+          },
+          "inputLength": 2890,
+          "to": "0xaf140d0416a994aebb3fa6212b16ce6700f09751"
+        }
+      },
+      "overCap": {
+        "error": "spend_limit_exceeded",
+        "message": "This session key's spending limit does not cover this in cNGN. Grant a new session key with a higher limit, as limits cannot be raised.",
+        "tx": null
+      },
+      "revoke": {
+        "status": "revoked",
+        "tx": "0x523f26c22ba3a1807e0c6064232cf8b100878c7d8236e26166615de0eaeef1c3",
+        "keyId": "0xf725494c54176d1ce114b7c6f18135fbbdf5321986222bb99e6f485dbd56e946",
+        "legs": [
+          {
+            "chainId": 42220,
+            "kind": "account",
+            "status": "CONFIRMED",
+            "transactionHash": "0x523f26c22ba3a1807e0c6064232cf8b100878c7d8236e26166615de0eaeef1c3",
+            "blockNumber": "84544572"
+          },
+          {
+            "chainId": 42220,
+            "kind": "registry",
+            "status": "CONFIRMED",
+            "via": "bundled",
+            "transactionHash": "0x523f26c22ba3a1807e0c6064232cf8b100878c7d8236e26166615de0eaeef1c3",
+            "blockNumber": "84544572"
+          }
+        ],
+        "tag": {
+          "codes": [],
+          "inputLength": 3210,
+          "to": "0xaf140d0416a994aebb3fa6212b16ce6700f09751"
+        }
+      },
+      "afterRevoke": {
+        "error": "unknown",
+        "message": "Key hash 0x8f2ce7a5779a8e7cc4a63de619394dad06d8cd7857b85d0a73594f59e2db61a9 is unknown. Try again; the debug log has the whole failure.",
+        "tx": null
+      },
+      "completedAt": "2026-12-05T04:35:42.220Z"
+    }
   }
 }

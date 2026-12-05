@@ -4,8 +4,8 @@
   "address": "0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1",
   "owner": "0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56",
   "agent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
-  "agentCurrent": "0x0000000000000000000000000000000000000000",
-  "revoked": true,
+  "agentCurrent": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+  "revoked": false,
   "ownerEqualsAgentAtDeploy": false,
   "token": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f",
   "tokenSymbol": "cNGN",
@@ -27,13 +27,17 @@
     "erc8004": "https://8004scan.io/agents/celo/10254"
   },
   "balances": {
-    "potCNGN": "207299671",
+    "potCNGN": "0",
+    "altanaCNGN": "197299671",
+    "x402PayeeCNGN": "10000000",
     "vendorCNGN": "1100000000",
     "payeeCNGN": "145255518",
+    "altanaUSDT": "26672",
     "agentCNGN": "0",
     "oldPotCNGN": "0",
-    "agentCELO": "73.4943176525",
-    "ownerCELO": "0.411305705"
+    "agentCELO": "48.439256485",
+    "ownerCELO": "1.387207395",
+    "altanaAdminCELO": "1.6622833799535276"
   },
   "migration": {
     "previousDeployment": {
@@ -167,5 +171,184 @@
       "payee": "0x09455A618c25d8d14Bcc254Ab2d114f41F49328d",
       "note": "All addresses above are generated demo keys. Owner is separate from agent; no private key is committed."
     }
+  },
+  "altana": {
+    "protocol": "@altananetwork/sdk 1.2.0",
+    "network": "Celo mainnet 42220",
+    "wallet": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d",
+    "admin": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d",
+    "adminLabel": "Ada Altana admin key (generated; separate from the Pot owner EOA)",
+    "ownerKeyUsedForGrant": false,
+    "ownerNonceBlocker": "owner EOA nonce 8 cannot be used for Altana EIP-7702 auth nonce 0",
+    "grant": {
+      "tx": "0x507817eaf0f988ca7114df37be4b1ade0a85784db5ab5d75b963a0a69904520c",
+      "status": "granted",
+      "keyId": "0xf725494c54176d1ce114b7c6f18135fbbdf5321986222bb99e6f485dbd56e946",
+      "keyHash": "0x8f2ce7a5779a8e7cc4a63de619394dad06d8cd7857b85d0a73594f59e2db61a9",
+      "sessionPublicKey": "0x04d1d10442d545b897822f48b10e148bfe0ae519e8e4982c4895f33eebc981d2f30a4b994a4e9ed6736d35295fc362c05a902a260eb90b05f2e71968ebe5cec903",
+      "expiry": 1797049882,
+      "permissions": {
+        "calls": [
+          {
+            "to": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f"
+          },
+          {
+            "to": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e"
+          },
+          {
+            "to": "0x5df8aE2B963165b735B18Ca86B1ea448d2AA032C"
+          }
+        ],
+        "spend": [
+          {
+            "token": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f",
+            "limit": "200000000",
+            "period": "day"
+          },
+          {
+            "token": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+            "limit": "100000",
+            "period": "day"
+          }
+        ]
+      },
+      "keystoreReadBack": {
+        "keyType": 2,
+        "expiry": 1797049882,
+        "isSuperAdmin": false,
+        "keyCount": 2
+      },
+      "tagCodes": []
+    },
+    "funding": {
+      "setAgentTx": "0x1718a24aa8619ed4cee3ec4655320dc7177f10dbdb1518a4ad0967a5a9e581d0",
+      "ownerFunding22Tx": "0x91b74ace516124a292b23c16b3bbb3146232390544d2fa64d65be2b2c01020e5",
+      "ownerTopup3Tx": "0x1846edf92a2894bb33a7a3dc897e925941a72e35088c5a9b1fe2aed3791e876f",
+      "altanaAdminFunding24Tx": "0x28d6018a022fef94d9fbc02f5173c7f941349339256a34cd9632cd2c31dd8e55",
+      "potSetPayeeTx": "0x903ac59700984d1b53f41871f5154d73f7ff82c5aa09c87532960b9e6efe3f06",
+      "potPayCngnTx": "0xd662606ae812be757dfd1db5341f09f36169d1a2191238d75b2beab0a7a982a7",
+      "cngnMoved": "207299671",
+      "usdtTransferTx": "0xb3b5ba6941aa8e5519db49f9d892013d0c9c59f459aed62e64b4eaa7b53fdf1d",
+      "usdtAmount": "100000",
+      "usdtTopupTx": "0xd1325fe755c6bc188356ac078d1c8eb2ec300039804d6a31731a8c2a2e2edbaf",
+      "usdtTopupAmount": "80000"
+    },
+    "bill": {
+      "success": {
+        "attempt": 1,
+        "httpStatus": 200,
+        "url": "https://agents.abapays.com/api/pay/x402",
+        "body": {
+          "serviceID": "airtel",
+          "serviceCategory": "AIRTIME",
+          "network": "AIRTEL",
+          "billersCode": "08021234567",
+          "nairaAmount": 100,
+          "token": "USDT",
+          "blockchain": "CELO",
+          "wallet_address": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d"
+        },
+        "response": {
+          "success": true,
+          "status": "SUCCESS",
+          "purchased_code": null,
+          "units": null,
+          "request_id": "202612050534olza1uh0tmsu",
+          "tx_hash": "0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8"
+        },
+        "requestId": "202612050534olza1uh0tmsu",
+        "txHash": "0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8",
+        "status": "SUCCESS",
+        "paidAt": "2026-12-05T04:34:26.118Z"
+      },
+      "failedAttempts": [
+        {
+          "attempt": 1,
+          "httpStatus": 200,
+          "url": "https://agents.abapays.com/api/pay/x402",
+          "body": {
+            "serviceID": "mtn",
+            "serviceCategory": "AIRTIME",
+            "network": "MTN",
+            "billersCode": "08012345678",
+            "nairaAmount": 100,
+            "token": "USDT",
+            "blockchain": "CELO",
+            "wallet_address": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d"
+          },
+          "response": {
+            "success": false,
+            "status": "FAILED_VENDING",
+            "message": "The provider's network is a bit shaky right now — worth trying again shortly. Your funds are being refunded — you don't need to do anything.",
+            "tx_hash": "0x65bf1dcbe4b3d1d64b58ba2f39b0d9c6fe1c159e8f71af9681d99c615d410481"
+          },
+          "requestId": null,
+          "txHash": "0x65bf1dcbe4b3d1d64b58ba2f39b0d9c6fe1c159e8f71af9681d99c615d410481",
+          "status": "FAILED_VENDING",
+          "paidAt": "2026-12-05T04:33:11.332Z"
+        }
+      ]
+    },
+    "capProof": {
+      "allowed": {
+        "status": "CONFIRMED",
+        "tx": "0x1f5fad6df5a37cdb42ce1f6cafd1e0530db6336323806bc9e38d831b03c4bc5a",
+        "tag": {
+          "codes": {
+            "codes": [
+              "altana",
+              "celo_ea3016c702c6"
+            ]
+          },
+          "inputLength": 2890,
+          "to": "0xaf140d0416a994aebb3fa6212b16ce6700f09751"
+        }
+      },
+      "overCap": {
+        "error": "spend_limit_exceeded",
+        "message": "This session key's spending limit does not cover this in cNGN. Grant a new session key with a higher limit, as limits cannot be raised.",
+        "tx": null
+      },
+      "revoke": {
+        "status": "revoked",
+        "tx": "0x523f26c22ba3a1807e0c6064232cf8b100878c7d8236e26166615de0eaeef1c3",
+        "keyId": "0xf725494c54176d1ce114b7c6f18135fbbdf5321986222bb99e6f485dbd56e946",
+        "legs": [
+          {
+            "chainId": 42220,
+            "kind": "account",
+            "status": "CONFIRMED",
+            "transactionHash": "0x523f26c22ba3a1807e0c6064232cf8b100878c7d8236e26166615de0eaeef1c3",
+            "blockNumber": "84544572"
+          },
+          {
+            "chainId": 42220,
+            "kind": "registry",
+            "status": "CONFIRMED",
+            "via": "bundled",
+            "transactionHash": "0x523f26c22ba3a1807e0c6064232cf8b100878c7d8236e26166615de0eaeef1c3",
+            "blockNumber": "84544572"
+          }
+        ],
+        "tag": {
+          "codes": [],
+          "inputLength": 3210,
+          "to": "0xaf140d0416a994aebb3fa6212b16ce6700f09751"
+        }
+      },
+      "afterRevoke": {
+        "error": "unknown",
+        "message": "Key hash 0x8f2ce7a5779a8e7cc4a63de619394dad06d8cd7857b85d0a73594f59e2db61a9 is unknown. Try again; the debug log has the whole failure.",
+        "tx": null
+      }
+    },
+    "limitations": [
+      "The Pot held 207.299671 cNGN, not 300; all 207.299671 was moved to the Altana wallet.",
+      "AbaPay does not accept cNGN; the real bill was paid in USDT (0.07426), so the session also carries a 0.10 USDT/day x402 cap.",
+      "The Pot owner EOA 0xcA97 has nonce 8; Altana private-key creation signs an EIP-7702 authorization with nonce 0 and the relay rejected it. A fresh Altana admin key 0x5AEA was used, controlled by Ada.",
+      "Altana appCode tags execute() transactions (6a carries altana,celo_ea3016c702c6); grant and revoke are relay transactions and carry no ERC-8021 suffix.",
+      "The x402 settlement transaction is broadcast by the facilitator, not the agent wallet, so it carries no ERC-8021 suffix. The bill is real and delivered; the signature is the agent authorization.",
+      "The over-cap execute and the post-revoke execute are refused by the Altana SDK/relay before a transaction is broadcast, so they have exact error messages but no tx hash. The revoke itself is one tagged-less relay tx."
+    ]
   }
 }

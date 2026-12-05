@@ -54,19 +54,20 @@ Everything else can be fixed later. Those four cannot.
 
 ## Status
 
-**Ownership flaw fixed. New Pot is live. The refusal flow is proven on Celo mainnet.**
+**Ownership flaw fixed. Refusal flow proven. Altana session granted, a real AbaPay bill paid, and the session revoked on Celo mainnet.**
 
 | Item | Value |
 |---|---|
 | Pot | [`0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1`](https://celoscan.io/address/0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1) |
 | Owner (Ada) | `0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56` |
 | Agent at deploy | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` |
-| Current agent | `0x0000000000000000000000000000000000000000` — **revoked in the proof** |
+| Current agent | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` — restored for Altana |
 | Token | cNGN `0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f`, 6 decimals |
-| Pot balance | **207.299671 cNGN** |
+| Pot balance | **0 cNGN** — all moved to the Altana wallet |
 | Deploy tx | [`0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185`](https://celoscan.io/tx/0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185) |
 | Verification | Sourcify **exact_match** (`matchId 60931253`); Celoscan external verification submitted by Sourcify, confirmation still needs an API key |
 | Tests | **19/19** Foundry tests pass (`forge test`) |
+| Altana wallet | `0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d` |
 | Tag / identity | `celo_ea3016c702c6` · ERC-8004 agent `10254` |
 
 ### Why there is a new Pot
@@ -122,13 +123,81 @@ After 5b, the Pot still held 1,107.299671 cNGN. After 5i, it still held 207.2996
 
 | Holder | cNGN |
 |---|---:|
-| New Pot | 207.299671 |
+| Altana wallet | 197.299671 |
+| x402 payee | 10.000000 |
 | Vendor (demo) | 1,100.000000 |
 | Payee (demo) | 145.255518 |
+| New Pot | 0 |
 | Old Pot | 0 |
 | Agent wallet | 0 |
 
 All **19** transactions in this migration — recovery, funding, deploy, configuration, the nine-step proof, and all four reverts — carry `celo_ea3016c702c6`. Machine-readable hashes are in [`deployments/celo-mainnet.json`](deployments/celo-mainnet.json).
+
+### Altana session + AbaPay x402 bill
+
+The private-key Altana path is real, not a passkey. The wallet is
+`0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d`.
+
+**Why a separate Altana admin key:** the Pot owner EOA `0xcA97…CD56` has
+nonce 8. Altana's EIP-7702 authorization signs nonce 0, and the relay rejected
+the grant with `invalid auth item nonce, expected 8, got 0`. A fresh
+`altana-admin` key was generated (nonce 0), funded with 24 CELO, and used as
+Ada's Altana admin. The Pot owner remains unchanged and separate.
+
+**Grant**
+
+- Grant tx: [`0x507817eaf0f988ca7114df37be4b1ade0a85784db5ab5d75b963a0a69904520c`](https://celoscan.io/tx/0x507817eaf0f988ca7114df37be4b1ade0a85784db5ab5d75b963a0a69904520c)
+- Status: `granted`; keyId `0xf725…e946`; keyHash `0x8f2c…b1a9`
+- Expiry: 7 days (`1797049882`)
+- Caps: **200 cNGN/day** + **0.10 USDT/day** (AbaPay does not accept cNGN, so
+  USDT is the x402 token)
+- Calls: cNGN token, USDT token, x402 payee `0x5df8…032C`
+- Keystore read-back: keyType 2 (secp256k1), expiry 1797049882, non-super-admin,
+  2 keys on the account
+
+The grant transaction is a relay transaction and **carries no ERC-8021
+suffix**. The SDK's `appCode` tags `execute()` transactions; it does not tag
+grant/revoke.
+
+**Real bill — AbaPay, Airtel 100 NGN**
+
+- HTTP 200, status `SUCCESS`
+- Request: `202612050534olza1uh0tmsu`
+- Settlement tx: [`0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8`](https://celoscan.io/tx/0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8)
+- Paid 0.07426 USDT; recipient `08021234567` (demo phone, not a named user)
+- The settlement is broadcast by the x402 facilitator, not the agent wallet, so
+  it also carries no ERC-8021 suffix.
+
+First attempt: MTN 100 NGN returned `FAILED_VENDING` (provider network);
+settlement `0x65bf…0481`, refund queued. Airtel succeeded.
+
+**Cap + revoke proof**
+
+| Step | Result | Evidence |
+|---|---|---|
+| 6a — 10 cNGN execute | success | [`0x1f5fad…4bc5a`](https://celoscan.io/tx/0x1f5fad6df5a37cdb42ce1f6cafd1e0530db6336323806bc9e38d831b03c4bc5a), tag `altana,celo_ea3016c702c6` |
+| 6b — 250 cNGN execute | **`spend_limit_exceeded`** | no tx: Altana refuses before broadcasting |
+| 6c — revoke | `revoked` in one tx | [`0x523f26c…ef1c3`](https://celoscan.io/tx/0x523f26c22ba3a1807e0c6064232cf8b100878c7d8236e26166615de0eaeef1c3) |
+| 6d — execute after revoke | **`Key hash … is unknown`** | no tx: relay refuses before broadcasting |
+
+The revoke transaction also carries no ERC-8021 suffix (relay transaction).
+The exact 6b and 6d errors are recorded in `deployments/celo-mainnet.json`.
+
+**Funding**
+
+- Pot `setAgent`: [`0x1718a2…581d0`](https://celoscan.io/tx/0x1718a24aa8619ed4cee3ec4655320dc7177f10dbdb1518a4ad0967a5a9e581d0)
+- 22 CELO owner funding: [`0x91b74a…20e5`](https://celoscan.io/tx/0x91b74ace516124a292b23c16b3bbb3146232390544d2fa64d65be2b2c01020e5)
+- 3 CELO Altana top-up: [`0x1846ed…e876f`](https://celoscan.io/tx/0x1846edf92a2894bb33a7a3dc897e925941a72e35088c5a9b1fe2aed3791e876f)
+- 24 CELO Altana admin funding: [`0x28d601…8e55`](https://celoscan.io/tx/0x28d6018a022fef94d9fbc02f5173c7f941349339256a34cd9632cd2c31dd8e55)
+- Pot `setPayee(Altana)`: [`0x903ac5…3f06`](https://celoscan.io/tx/0x903ac59700984d1b53f41871f5154d73f7ff82c5aa09c87532960b9e6efe3f06)
+- Pot `pay(Altana, 207.299671 cNGN)`: [`0xd66260…82a7`](https://celoscan.io/tx/0xd662606ae812be757dfd1db5341f09f36169d1a2191238d75b2beab0a7a982a7)
+- 0.10 USDT to Altana: [`0xb3b5ba…df1d`](https://celoscan.io/tx/0xb3b5ba6941aa8e5519db49f9d892013d0c9c59f459aed62e64b4eaa7b53fdf1d)
+- 0.08 USDT top-up: [`0xd1325f…dbaf`](https://celoscan.io/tx/0xd1325fe755c6bc188356ac078d1c8eb2ec300039804d6a31731a8c2a2e2edbaf)
+
+The Pot held **207.299671 cNGN**, not 300. All 207.299671 was moved to the
+Altana wallet; 300 could not be moved without inventing funds. AbaPay's asset
+list has no cNGN, hence the USDT bill and USDT cap. The Altana wallet now holds
+0.026672 USDT.
 
 ### Legacy corridor evidence
 
@@ -144,4 +213,4 @@ The new Pot was funded from the recovered cNGN; it did not need a second corrido
 
 Owner, member, vendor, and payee are **generated demo keys**, not real people. The owner key is separate from the agent key; no private key is committed. The vendor and payee are not independent users; the onchain paths and policy boundaries are real.
 
-**Time check:** submissions close Mon 7 Dec 09:00 GMT. The agent is currently revoked; before Step 3, the owner must `setAgent()` to the Altana wallet (or the agent wallet) and then build the agent loop. No UI has been built yet.
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. The Altana session is revoked; the Pot is empty and the funds are in the Altana wallet. Step 3 must re-grant a session (or `setAgent`) and decide how to fund the Pot again. No UI has been built yet.
