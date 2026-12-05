@@ -323,6 +323,25 @@
         "tx": null
       },
       "completedAt": "2026-12-05T04:35:42.220Z"
-    }
+    },
+    "restorePotTx": "0x9f8931ead239e45754e7a2d9ba62f69bc3f9ee25643f33ddc17ca27f71ce6543",
+    "restorePotAmount": "180000000",
+    "restorePotBalance": "180000000",
+    "restoreAltanaBalance": "17299671",
+    "restoreAttribution": {
+      "codes": [
+        "altana",
+        "celo_ea3016c702c6"
+      ]
+    },
+    "restoredPotAt": "2026-12-05T04:48:26.208Z",
+    "vendorGasTx": "0x40e813d619a99174d28abdcd2ac97e27eec4ae0dd2994aa1eb00e57201d6dbbf",
+    "vendorCeloAfter": "200000000000000000",
+    "seedTransferTx": "0xa109f7f98c3e3f7b01c062ea018d48160ac25411b3373738b9a6edb2bdb61aec",
+    "seedSpendTx": "0xd05c3cb806bac0a071316d7a00e67b6ea9642356e6d8d3b648ccd62258777c51",
+    "seedAmount": "230000000",
+    "potAfterSeed": "180000000",
+    "cardSpentAfterSeed": "430000000",
+    "cardRemainingAfterSeed": "70000000"
   }
 }

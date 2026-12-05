@@ -54,7 +54,7 @@ Everything else can be fixed later. Those four cannot.
 
 ## Status
 
-**Ownership flaw fixed. Refusal flow proven. Altana session granted, a real AbaPay bill paid, and the session revoked on Celo mainnet.**
+**Ownership fixed. Refusal flow proven. Altana + a real AbaPay bill delivered. Three-page UI live on Vercel.**
 
 | Item | Value |
 |---|---|
@@ -63,11 +63,12 @@ Everything else can be fixed later. Those four cannot.
 | Agent at deploy | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` |
 | Current agent | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` — restored for Altana |
 | Token | cNGN `0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f`, 6 decimals |
-| Pot balance | **0 cNGN** — all moved to the Altana wallet |
+| Pot balance | **40 cNGN** after the UI demo (180 at the start of UI work) |
 | Deploy tx | [`0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185`](https://celoscan.io/tx/0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185) |
 | Verification | Sourcify **exact_match** (`matchId 60931253`); Celoscan external verification submitted by Sourcify, confirmation still needs an API key |
 | Tests | **19/19** Foundry tests pass (`forge test`) |
-| Altana wallet | `0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d` |
+| Altana wallet | `0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d` · 17.299671 cNGN |
+| UI | https://pot-delta-sooty.vercel.app |
 | Tag / identity | `celo_ea3016c702c6` · ERC-8004 agent `10254` |
 
 ### Why there is a new Pot
@@ -123,11 +124,11 @@ After 5b, the Pot still held 1,107.299671 cNGN. After 5i, it still held 207.2996
 
 | Holder | cNGN |
 |---|---:|
-| Altana wallet | 197.299671 |
+| New Pot | 40.000000 |
+| Altana wallet | 17.299671 |
 | x402 payee | 10.000000 |
-| Vendor (demo) | 1,100.000000 |
-| Payee (demo) | 145.255518 |
-| New Pot | 0 |
+| Vendor (demo) | 1,210.000000 |
+| Payee (demo) | 175.255518 |
 | Old Pot | 0 |
 | Agent wallet | 0 |
 
@@ -197,7 +198,41 @@ The exact 6b and 6d errors are recorded in `deployments/celo-mainnet.json`.
 The Pot held **207.299671 cNGN**, not 300. All 207.299671 was moved to the
 Altana wallet; 300 could not be moved without inventing funds. AbaPay's asset
 list has no cNGN, hence the USDT bill and USDT cap. The Altana wallet now holds
-0.026672 USDT.
+0.026672 USDT. Later, **180 cNGN was restored to the Pot** for the UI demo and
+17.299671 was left in the Altana wallet.
+
+### UI — live on Vercel
+
+**https://pot-delta-sooty.vercel.app**
+
+Next.js App Router + Tailwind. No component library. Keys are server-side in
+API routes. Activity is read from Pot events, not a database.
+
+| Page | Screenshot |
+|---|---|
+| Team / activity | ![Team](web/public/screens/team.png) |
+| Approval | ![Approval](web/public/screens/approve-paid.png) |
+| Payday | ![Payday](web/public/screens/payday-paid.png) |
+| Phone (Vercel) | ![Phone](web/public/screens/vercel-phone.png) |
+
+The Pot was restored to **180 cNGN** before UI work. A prior-month **230 cNGN
+hosting spend** was seeded (the demo vendor returned 230 to the Pot first, so
+the Pot stayed at 180) to make the 90 cNGN design renewal genuinely over the
+500 cNGN card's remaining balance.
+
+**UI actions, on mainnet**
+
+- Allowed spend, 20 cNGN: [`0x36ca21093cfaab97709c13ce8fe1ea6ab258bd6fad71bc2d1db711f220ea03d0`](https://celoscan.io/tx/0x36ca21093cfaab97709c13ce8fe1ea6ab258bd6fad71bc2d1db711f220ea03d0)
+- Over-cap **reverted** spend, 90 cNGN: [`0x5539f82e4900d4357966a0c955dc341a9194589f6b475a3010dd81312c83f3c3`](https://celoscan.io/tx/0x5539f82e4900d4357966a0c955dc341a9194589f6b475a3010dd81312c83f3c3) — `OverCap`
+- Refused request filed: [`0x68e93f8d83ea81b45b8a6791b02a84d2616bc7012461f1827973ed3c9c101300`](https://celoscan.io/tx/0x68e93f8d83ea81b45b8a6791b02a84d2616bc7012461f1827973ed3c9c101300)
+- Owner approve: [`0xb07ef732f009566240c74c4b76f1277f3a68e469993c4442e5e2fbfc0838b3e6`](https://celoscan.io/tx/0xb07ef732f009566240c74c4b76f1277f3a68e469993c4442e5e2fbfc0838b3e6)
+- Agent retry, paid once: [`0x330b34026abf256e040d780f00a718204fc56a2cd9d0dc238c75ffbf1fda3716`](https://celoscan.io/tx/0x330b34026abf256e040d780f00a718204fc56a2cd9d0dc238c75ffbf1fda3716)
+- Payday, 30 cNGN: [`0xd813dafc23c6eb563cd722e79be11f8d7fad4b14b46252858c2f56c9a80c70c7`](https://celoscan.io/tx/0xd813dafc23c6eb563cd722e79be11f8d7fad4b14b46252858c2f56c9a80c70c7)
+
+The team screenshot shows a second, intentionally refused 90 cNGN attempt
+(the request remains pending). The approval screenshot is the first refusal,
+now paid. **Every UI write goes through one `tagged()` helper and carries
+`celo_ea3016c702c6`.** The page loaded at 390×844 with **zero console errors**.
 
 ### Legacy corridor evidence
 
@@ -213,4 +248,4 @@ The new Pot was funded from the recovered cNGN; it did not need a second corrido
 
 Owner, member, vendor, and payee are **generated demo keys**, not real people. The owner key is separate from the agent key; no private key is committed. The vendor and payee are not independent users; the onchain paths and policy boundaries are real.
 
-**Time check:** submissions close Mon 7 Dec 09:00 GMT. The Altana session is revoked; the Pot is empty and the funds are in the Altana wallet. Step 3 must re-grant a session (or `setAgent`) and decide how to fund the Pot again. No UI has been built yet.
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. The UI is live. Next is the 90-second video; do not start Self or Agent Vault.
