@@ -358,15 +358,84 @@
       "payee": "0xd0e71ad919ed0cd5eaff397b09ec3055ef41a219f330030d839f7aae7670cb3d"
     },
     "fundApproveTx": "0x034782cddabad3d7ac5cd32bc5228cd8d4db6e4bb7e4ca22925a313ca7213cb0",
-    "fundTx": "0x2f0a80358fd5c5c24fe7f4b19cfa02497aa17ed5a0a67d5395da97559998c9db"
+    "fundTx": "0x2f0a80358fd5c5c24fe7f4b19cfa02497aa17ed5a0a67d5395da97559998c9db",
+    "story": {
+      "allowedSpend": {
+        "tx": "0xd19bfc0b6be5d42f8cc8ad272abd43c8bb96192cdd8ccbcf15b29c175bdcda66",
+        "amount": "20000000",
+        "memo": "domain-renewal",
+        "potAfter": "200000000",
+        "remainingAfter": "80000000"
+      },
+      "overCap": {
+        "tx": "0x023fc10aad576a1d4d2a43f5bace065cba59e3d6d9827bb883ed0d545f7c4d92",
+        "amount": "90000000",
+        "memo": "design-tool",
+        "error": "OverCap",
+        "potUnchanged": "200000000",
+        "remainingUnchanged": "80000000"
+      },
+      "request": {
+        "tx": "0x44129133c5782d639bfbcaad6070c1dffbae03124f0f7e3fbfb59af1fc59363d",
+        "id": "0x36516fd41f31d690395de6f75de08bffc49079e9ddfbe696adabb345f04dbb70"
+      },
+      "approve": {
+        "tx": "0xd6ec847306671d8439f14897b7df9854edb2f9695c63dbb9f81872102ec6ade3"
+      },
+      "retry": {
+        "tx": "0xa6a52eaba08499fd51b645c59dba05352afd5385a574395b26db7248680080a1",
+        "potAfter": "110000000",
+        "remaining": "80000000"
+      },
+      "payday": {
+        "tx": "0xeaf961871b860835e1f1d44136944c454310f57f7842cf58849453a4a3895435",
+        "amount": "30000000",
+        "memo": "contractor-payday",
+        "potAfter": "80000000"
+      },
+      "selfGate": {
+        "endpoint": "POST /api/agent/spend",
+        "unsigned": {
+          "status": 401,
+          "error": "self_agent_required"
+        },
+        "authenticated": {
+          "status": 200,
+          "agentId": 267,
+          "price": "20 cNGN"
+        }
+      }
+    }
   },
   "self": {
-    "status": "fresh registration session open on Celo mainnet; human Self scan pending",
-    "network": "mainnet",
-    "chainId": 42220,
-    "registry": "0xaC3DF9ABf80d0F5c020C06B04Cced27763355944",
-    "sessionAgentAddress": "0x546356853F176ff85A88F3DaCd80516A9d7124Bb",
-    "agentId": null,
+    "status": "verified",
+    "agentId": 267,
+    "agentAddress": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57",
+    "agentKey": "0x000000000000000000000000929eb2079a5ca73d401c5906a294984dd924dc57",
+    "proof": {
+      "agentId": 267,
+      "chainId": 42220,
+      "agentKey": "0x000000000000000000000000929eb2079a5ca73d401c5906a294984dd924dc57",
+      "agentAddress": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57",
+      "isVerified": true,
+      "hasHumanProof": true,
+      "isProofFresh": true,
+      "proofExpiresAt": "2027-12-05T09:48:00.000Z",
+      "proofProvider": "0x4b036aFD959B457A208F676cf44Ea3ef73Ea3E3d",
+      "registeredAtBlock": 84563322,
+      "verificationStrength": 100,
+      "strengthLabel": "passport",
+      "credentials": {
+        "nationality": null,
+        "olderThan": 0,
+        "ofac": [
+          false,
+          false,
+          false
+        ]
+      },
+      "network": "mainnet"
+    },
     "endpoints": {
       "spend": "POST /api/agent/spend",
       "bill": "POST /api/agent/bill"
@@ -374,22 +443,258 @@
     "unsigned": {
       "spend": {
         "http": 401,
-        "error": "self_agent_required",
-        "detail": "Missing agent authentication headers"
+        "error": "self_agent_required"
       },
       "bill": {
         "http": 401,
-        "error": "self_agent_required",
-        "detail": "Missing agent authentication headers"
+        "error": "self_agent_required"
       }
     },
     "authenticated": {
-      "served": false,
-      "reason": "awaiting human scan/export; not claimed"
+      "served": true,
+      "spend": {
+        "http": 200,
+        "body": {
+          "ok": true,
+          "service": "domain-renewal",
+          "price": {
+            "amount": "20",
+            "asset": "cNGN",
+            "chainId": 42220
+          },
+          "self": {
+            "agentId": "267",
+            "address": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57",
+            "agentKey": "0x000000000000000000000000929eb2079a5ca73d401c5906a294984dd924dc57"
+          }
+        }
+      },
+      "bill": {
+        "http": 200,
+        "upstreamStatus": 402,
+        "price": {
+          "scheme": "exact",
+          "network": "eip155:42220",
+          "amount": "74260",
+          "maxAmountRequired": "74260",
+          "resource": "https://agents.abapays.com/api/pay/x402",
+          "description": "AbaPay MTN payment",
+          "mimeType": "application/json",
+          "payTo": "0x5df8aE2B963165b735B18Ca86B1ea448d2AA032C",
+          "maxTimeoutSeconds": 86400,
+          "asset": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+          "extra": {
+            "name": "Tether USD",
+            "version": "1",
+            "primaryType": "TransferWithAuthorization"
+          },
+          "extensions": {
+            "bazaar": {
+              "info": {
+                "input": {
+                  "type": "http",
+                  "method": "GET",
+                  "discoverable": true,
+                  "body": {
+                    "type": "object",
+                    "required": [
+                      "serviceID",
+                      "amount"
+                    ],
+                    "properties": {
+                      "serviceID": {
+                        "type": "string",
+                        "description": "Biller code, e.g. \"mtn\", \"ikeja-electric\", \"dstv\"."
+                      },
+                      "serviceCategory": {
+                        "type": "string",
+                        "enum": [
+                          "AIRTIME",
+                          "DATA",
+                          "ELECTRICITY",
+                          "CABLE",
+                          "EDUCATION",
+                          "INTERNATIONAL"
+                        ],
+                        "description": "Which kind of bill is being paid."
+                      },
+                      "amount": {
+                        "type": "number",
+                        "description": "Face value of the bill in Nigerian Naira (NGN)."
+                      },
+                      "phone": {
+                        "type": "string",
+                        "description": "Recipient phone number for airtime, data, or the delivery receipt."
+                      },
+                      "billersCode": {
+                        "type": "string",
+                        "description": "Meter number, smartcard number, or account identifier for the biller."
+                      },
+                      "variation_code": {
+                        "type": "string",
+                        "description": "Plan code for DATA, CABLE and EDUCATION — obtained from the provider catalogue."
+                      }
+                    }
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "required": [
+                      "serviceID",
+                      "amount"
+                    ],
+                    "properties": {
+                      "serviceID": {
+                        "type": "string",
+                        "description": "Biller code, e.g. \"mtn\", \"ikeja-electric\", \"dstv\"."
+                      },
+                      "serviceCategory": {
+                        "type": "string",
+                        "enum": [
+                          "AIRTIME",
+                          "DATA",
+                          "ELECTRICITY",
+                          "CABLE",
+                          "EDUCATION",
+                          "INTERNATIONAL"
+                        ],
+                        "description": "Which kind of bill is being paid."
+                      },
+                      "amount": {
+                        "type": "number",
+                        "description": "Face value of the bill in Nigerian Naira (NGN)."
+                      },
+                      "phone": {
+                        "type": "string",
+                        "description": "Recipient phone number for airtime, data, or the delivery receipt."
+                      },
+                      "billersCode": {
+                        "type": "string",
+                        "description": "Meter number, smartcard number, or account identifier for the biller."
+                      },
+                      "variation_code": {
+                        "type": "string",
+                        "description": "Plan code for DATA, CABLE and EDUCATION — obtained from the provider catalogue."
+                      }
+                    }
+                  }
+                },
+                "output": {
+                  "type": "json",
+                  "example": {
+                    "success": true,
+                    "status": "SUCCESS",
+                    "message": "Airtime purchase successful",
+                    "tx_hash": "0xe1f5043ae4250e570dcdedfd0944b1f5b230b51d78046019c6e1ad711f786e64",
+                    "request_id": "2026082109476tc53yp30jk3",
+                    "amount_naira": 1000,
+                    "token_used": "USDC"
+                  }
+                }
+              },
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "body": {
+                        "type": "object",
+                        "required": [
+                          "serviceID",
+                          "amount"
+                        ],
+                        "properties": {
+                          "serviceID": {
+                            "type": "string"
+                          },
+                          "serviceCategory": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "phone": {
+                            "type": "string"
+                          },
+                          "billersCode": {
+                            "type": "string"
+                          },
+                          "variation_code": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "queryParams": {
+                        "type": "object",
+                        "required": [
+                          "serviceID",
+                          "amount"
+                        ],
+                        "properties": {
+                          "serviceID": {
+                            "type": "string"
+                          },
+                          "serviceCategory": {
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number"
+                          },
+                          "phone": {
+                            "type": "string"
+                          },
+                          "billersCode": {
+                            "type": "string"
+                          },
+                          "variation_code": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "method": {
+                        "type": "string",
+                        "enum": [
+                          "GET"
+                        ]
+                      }
+                    }
+                  },
+                  "output": {
+                    "type": "object",
+                    "properties": {
+                      "example": {
+                        "type": "object",
+                        "properties": {
+                          "success": {
+                            "type": "boolean"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "tx_hash": {
+                            "type": "string"
+                          },
+                          "request_id": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delivery": {
+          "status": "SUCCESS",
+          "requestId": "202612050534olza1uh0tmsu",
+          "txHash": "0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8",
+          "note": "Real AbaPay Airtel 100 NGN bill delivered earlier; this gate serves its receipt. It is not a new bill."
+        }
+      }
     },
-    "x402": {
-      "price": false,
-      "delivery": "existing real AbaPay Airtel 100 NGN receipt 0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8 is only served after verification; no new bill paid"
-    }
+    "evidence": "deployments/self-evidence.json"
   }
 }

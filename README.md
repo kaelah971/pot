@@ -34,10 +34,10 @@ Built for **Agents Open for Business** (Celo, 20 Nov – 7 Dec 2026).
 |---|---|---|
 | **Altana Smart Agentic Wallets** | $750 + 25k XP / $250 + 10k XP | the agent's spending authority is an Altana session key: cap, contract allowlist, expiry, revoked in one tx |
 | **Stablecoin Corridors** (Textile FX) | $1,000 / $600 / $400 | tagged Textile conversion in the funding flow; cNGN reaches a recipient outside the team |
-| **Self Agent ID** | $700 / $300 | the Vessel refuses any agent without a verified unique human behind it; the unsigned 401 is proven, the signed 200 is pending |
+| **Self Agent ID** | $700 / $300 | the Vessel refuses any agent without a verified unique human behind it; Self Agent ID 267 unlocks the 200 + price, unsigned still 401 |
 | **Agent Vault** | $700 / $300 | the agent signs in and checks out on a real website; it never sees the card or password |
 
-A project may enter all four and win up to two, one placement per track. **Altana, Corridors and Agent Vault are claimed; Self is claimed only if the signed 200 is captured.**
+A project may enter all four and win up to two, one placement per track. **We enter all four.**
 
 ---
 
@@ -102,10 +102,20 @@ branch.
 
 Self Agent ID decides which agents get served, paid or limited, with payments through x402.
 
-**Proven:** the unsigned 401 on both endpoints. **Not yet proven:** the signed 200 + price,
-because the human Self scan/export had not completed at the time of writing. The registration
-session is on Celo mainnet (`0x546356853F176ff85A88F3DaCd80516A9d7124Bb`); the signed branch
-is not claimed until it is captured.
+**Proven, both branches:**
+
+- Unsigned `POST /api/agent/spend` and `/api/agent/bill` → **401 `self_agent_required`**.
+- Signed as **Self Agent ID 267** (`0x929Eb2079a5CA73D401C5906A294984Dd924Dc57`):
+  - `POST /api/agent/spend` → **200**, price **20 cNGN**.
+  - `POST /api/agent/bill` → **200**, AbaPay upstream **402**, price **74,260 USDT atomic**
+    (**0.07426 USDT**), payTo `0x5df8…032C`.
+- Proof: `isVerified: true`, `hasHumanProof: true`, fresh until **2027-12-05**, strength
+  **100 / passport**. Full response in `deployments/self-evidence.json`.
+
+**Disclosure:** the x402 *price* is live; the *delivery* served to the verified agent is the
+previously delivered real Airtel 100 NGN receipt (`202612050534olza1uh0tmsu`,
+`0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8`). No new bill was paid
+for this gate demo.
 
 ### UI
 
