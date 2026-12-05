@@ -186,9 +186,10 @@ third-party sign-in.
    [machine-readable result](deployments/agentVault-hn.json).
 
 **We do not claim the Agent Vault track.** The x402 price path is still real and
-disclosed above: `/api/agent/bill` returned **200**, upstream **402**, price
-**0.07426 USDT**, and the delivery served is the previously settled real Airtel
-100 NGN bill; **no new x402 settlement** was created for this flow.
+disclosed above: `/api/agent/bill` returned **200**, upstream **402**, and the
+Agent Vault flow itself created no settlement. Separately, the live Altana
+Session B later settled a fresh Airtel 50 NGN bill; both records are below and
+in `deployments/x402-settlement.json`.
 
 ---
 
@@ -201,7 +202,7 @@ disclosed above: `/api/agent/bill` returned **200**, upstream **402**, price
 | Pot | [`0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1`](https://celoscan.io/address/0x49a4f397e70f45d5e4dc5b79b0b7fca643fe95f1) |
 | Owner (Ada) | `0xcA9774D53057950dBb210F0218Ff72b4Ef69CD56` |
 | Agent at deploy | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` |
-| Current agent | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` — restored for Altana |
+| Agent after restore (Pot #2) | `0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6` — set before Altana funded the session |
 | Token | cNGN `0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f`, 6 decimals |
 | Pot balance | **40 cNGN** after the UI demo (180 at the start of UI work) |
 | Deploy tx | [`0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185`](https://celoscan.io/tx/0x7250561aa76201c3ba3202badfaeeb051874e9fb626b3f47672e8c91fedac185) |
