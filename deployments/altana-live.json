@@ -146,5 +146,24 @@
       "isSuperAdmin": false
     },
     "note": "Account getKeys returns the admin key and Session B only; Session A getKey reverts."
-  }
+  },
+  "balancesAfterSettlement": {
+    "pot": {
+      "cngn": "60000000",
+      "usdt": "0"
+    },
+    "altana": {
+      "cngn": "7299671",
+      "usdt": "4479"
+    },
+    "old": {
+      "cngn": "0",
+      "usdt": "0"
+    },
+    "vendor": {
+      "cngn": "1130000000",
+      "usdt": "0"
+    }
+  },
+  "updatedAt": "2026-12-05T18:54:15.275Z"
 }

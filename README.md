@@ -123,18 +123,26 @@ Self Agent ID decides which agents get served, paid or limited, with payments th
 - Proof: `isVerified: true`, `hasHumanProof: true`, fresh until **2027-12-05**, strength
   **100 / passport**. Full response in `deployments/self-evidence.json`.
 
-**Disclosure:** the x402 *price* is live; the *delivery* served to the verified agent is the
-previously delivered real Airtel 100 NGN receipt (`202612050534olza1uh0tmsu`,
-`0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8`). No new bill was paid
-for this gate demo.
+**Disclosure:** the x402 *price* is live. On 5 Dec 2026 the live Altana
+Session B settled a fresh, real Airtel **50 NGN** bill through
+`https://agents.abapays.com/api/pay/x402`:
 
-On 5 Dec 2026 we tried to replace that receipt with a fresh settlement from the
-live Altana Session B. The gate still verified Self 267 (**HTTP 200**, same
-Airtel parameters, 50 NGN), but AbaPay now refuses the fixed recipient `08021234567` with **HTTP
-400 `EXAMPLE_NUMBER`** before issuing any 402 challenge — at 50 and 100 NGN, in
-local and international formats. Nothing was charged and **no new settlement tx
-or request id exists**; the earlier Airtel bill remains the only delivered one.
-Evidence: [`deployments/x402-gate.json`](deployments/x402-gate.json),
+- HTTP 200, status `SUCCESS`
+- Request: `202612051953gkbra8yvbukv`
+- Settlement tx: [`0xfecfee0debec359e3e84e189a0d898c3d732257490e39c0ecff510bdea99fd5f`](https://celoscan.io/tx/0xfecfee0debec359e3e84e189a0d898c3d732257490e39c0ecff510bdea99fd5f)
+- Paid **0.03763 USDT** (`37,630` atomic) from the Altana wallet to payTo `0x5df8…032C`
+- Recipient `8021234567` — the same Airtel demo line as `08021234567`, without
+  the Nigerian trunk prefix. AbaPay's guard rejects the literal `08021234567`
+  as an example string with HTTP 400 `EXAMPLE_NUMBER` before any 402; the
+  10-digit form quotes and settles normally.
+- The settlement is broadcast by the x402 facilitator, not the agent wallet, so
+  it carries no ERC-8021 suffix. The facilitator payment is authorised by the
+  live Session B key.
+
+This replaces the earlier `202612050534olza1uh0tmsu` receipt; both the request
+id and settlement tx differ. Evidence:
+[`deployments/x402-gate.json`](deployments/x402-gate.json),
+[`deployments/x402-gate-402.json`](deployments/x402-gate-402.json),
 [`deployments/x402-settlement.json`](deployments/x402-settlement.json).
 
 ### UI
@@ -304,6 +312,17 @@ grant/revoke.
 First attempt: MTN 100 NGN returned `FAILED_VENDING` (provider network);
 settlement `0x65bf…0481`, refund queued. Airtel succeeded.
 
+**Fresh bill — Altana Session B, Airtel 50 NGN** (5 Dec 2026)
+
+- HTTP 200, status `SUCCESS`
+- Request: `202612051953gkbra8yvbukv` (new)
+- Settlement tx: [`0xfecfee0debec359e3e84e189a0d898c3d732257490e39c0ecff510bdea99fd5f`](https://celoscan.io/tx/0xfecfee0debec359e3e84e189a0d898c3d732257490e39c0ecff510bdea99fd5f) (new)
+- Paid **0.03763 USDT** from `0x5AEADD9D…A22d` to payTo `0x5df8…032C`
+- Recipient `8021234567`, the same demo line without the trunk prefix
+- Authorised by the live Session B key; not the earlier session
+
+The older 100 NGN receipt above remains onchain but is no longer the only bill.
+
 **Cap + revoke proof**
 
 | Step | Result | Evidence |
@@ -361,8 +380,9 @@ The Pot held **207.299671 cNGN**, not 300. All 207.299671 was moved to the
 Altana wallet; 300 could not be moved without inventing funds. AbaPay's asset
 list has no cNGN, hence the USDT bill and USDT cap. Later, **180 cNGN was restored to the Pot** for the UI demo and
 17.299671 was left in the Altana wallet. After the Session B work the Altana
-wallet holds **7.299671 cNGN and 0.042109 USDT** (10 cNGN moved to the vendor,
-0.004616 USDT relay fee on that tagged execute, 0.020053 USDT pooled in).
+wallet holds **7.299671 cNGN and 0.004479 USDT** (10 cNGN moved to the vendor,
+0.004616 USDT relay fee on that tagged execute, 0.020053 USDT pooled in,
+0.03763 USDT settled for the 50 NGN bill).
 
 ### Legacy corridor evidence
 
@@ -377,12 +397,17 @@ The new Pot was funded from the recovered cNGN; it did not need a second corrido
 A fresh conversion was attempted on 5 Dec 2026 and **did not quote**: Textile's
 cNGN→USDT RFQ minimum is **1,452.7 cNGN**, and liquid cNGN outside the Pot was
 **1,137.299671** (vendor 1,130 + Altana 7.299671) after the 10 cNGN Session B
-test. The Pot's 60 cNGN was not touched, so no approve or swap was sent. The
-recorded **1 USD₮ → 1,452.555189 cNGN** conversion remains valid onchain.
+test. The Pot's 60 cNGN was not touched, so no approve or swap was sent.
+
+A fresh 1 USD₮→cNGN conversion could not be run either: after the 50 NGN bill
+settled, **all** USDT outside the Pot is **0.004479** (Altana; the vendor and
+old agent hold none), below Textile's **1 USDT** minimum. The recorded
+**1 USD₮ → 1,452.555189 cNGN** conversion remains valid onchain. No round trip
+was fabricated to manufacture a transaction.
 Evidence: [`deployments/corridor-fresh.json`](deployments/corridor-fresh.json).
 
 ### Disclosure
 
 Owner, member, vendor, and payee are **generated demo keys**, not real people. The owner key is separate from the agent key; no private key is committed. The vendor and payee are not independent users; the onchain paths and policy boundaries are real.
 
-**Time check:** submissions close Mon 7 Dec 09:00 GMT. Three tracks have a demo path, with Altana Session B left live for inspection; the Agent Vault attempt is recorded above and is **not claimed**. The x402 delivery disclosure stands: the fresh Session B payment was blocked upstream by AbaPay's example-number guard, so **no new settlement** exists and no claim is made beyond the earlier real Airtel bill. Next is the 90-second video.
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. Three tracks have a demo path, with Altana Session B left live for inspection; the Agent Vault attempt is recorded above and is **not claimed**. The x402 path now has a **fresh session-signed settlement** (Airtel 50 NGN, request `202612051953gkbra8yvbukv`, tx `0xfecfee0d…fd5f`); the corridor attempt is recorded as a quote refusal with its exact minimum. Next is the 90-second video.

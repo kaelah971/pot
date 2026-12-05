@@ -27,5 +27,15 @@
     "depositTx": "0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0",
     "status": "remains valid onchain"
   },
-  "note": "No fresh corridor conversion was run. This file records the quote refusal, not a swap."
+  "note": "No fresh corridor conversion was run. This file records the quote refusal, not a swap.",
+  "usdtSide": {
+    "direction": "USDT -> cNGN",
+    "result": "not attempted",
+    "minimumAtomic": "1000000",
+    "minimumHuman": "1 USDT",
+    "liquidUsdtOutsidePotAtomic": "4479",
+    "liquidUsdtOutsidePotHuman": "0.004479",
+    "reason": "After the 50 NGN bill settled, all USDT outside the Pot is 0.004479 (Altana), below the 1 USDT Textile minimum. No round trip was fabricated."
+  },
+  "canonicalConversion": "1 USDT -> 1,452.555189 cNGN (0xbde9d782676ce0a68005f85f9001c0d8bca599d873c0b98c3ab0d1a25216739c) remains valid onchain."
 }
