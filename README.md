@@ -35,7 +35,7 @@ Built for **Agents Open for Business** (Celo, 20 Nov – 7 Dec 2026).
 | **Altana Smart Agentic Wallets** | $750 + 25k XP / $250 + 10k XP | the agent's spending authority is an Altana session key: cap, contract allowlist, expiry, revoked in one tx |
 | **Stablecoin Corridors** (Textile FX) | $1,000 / $600 / $400 | tagged Textile conversion in the funding flow; cNGN reaches a recipient outside the team |
 | **Self Agent ID** | $700 / $300 | the Vessel refuses any agent without a verified unique human behind it; Self Agent ID 267 unlocks the 200 + price, unsigned still 401 |
-| **Agent Vault** | $700 / $300 | the agent signs in and checks out on a real website; it never sees the card or password |
+| **Agent Vault** | $700 / $300 | the agent signed in to a real website through Agent Vault; the vault injected the password, the agent never saw it; sign-in meets the FAQ requirement |
 
 A project may enter all four and win up to two, one placement per track. **We enter all four.**
 
@@ -129,6 +129,40 @@ for this gate demo.
 All UI writes use one `tagged()` helper and carry `celo_ea3016c702c6`. The phone view at
 390×844 loads with **zero console errors**; clicking the deliberate 401 branch logs the
 expected browser 401 resource message.
+
+---
+
+### Agent Vault — real website sign-in
+
+In Agent Vault's own words: **“Give an AI agent a card and an account without
+giving it your credentials.”**
+
+A real sign-in was completed by the agent through an Agent Vault proxy session,
+against **Loom Design** at https://vessel-vendor.vercel.app. Loom is a
+self-hosted demo vendor with a normal username/password sign-in and no API. The
+agent held only Agent Vault mock tokens; the vault injected the real username and
+password inside its browser.
+
+The checkout adapter is one `PaymentAdapter` (`id: "checkout"`) with
+`quote()`/`execute()`. `policy.check()` runs first and reads the Vessel card:
+**90 cNGN is refused `OverCap`** at the remaining 80; **80 cNGN is allowed**.
+The sign-in itself is login-only and moves no money. Per the hackathon FAQ,
+sign-in meets the Agent Vault track requirement; **no card purchase was made**.
+
+| Evidence | Result |
+|---|---|
+| Before fill | [login page](web/public/screens/agentvault-login.png) |
+| After fill | [solid black — Agent Vault redaction](web/public/screens/agentvault-after-fill.png) |
+| Site's own confirmation | [Loom Design account/receipt](web/public/screens/agentvault-site-confirmation.png) |
+| Policy | 90 → `OverCap`; 80 → allowed |
+| Credentials | no password/card in repo, logs or DB; no DB exists; agent saw only `login_username` / `login_password` token names |
+| x402 | `/api/agent/bill` returned **200**, upstream **402**, price **0.07426 USDT** |
+
+**Disclosure:** the site is self-hosted for the demo, not a third-party service.
+The site-confirmation screenshot was captured in a separate browser because
+Agent Vault blacks out screenshots after the first fill by design. The x402
+delivery served is the previously settled real Airtel 100 NGN bill; this flow
+gets the live price and receipt, but **no new x402 settlement** was created.
 
 ---
 
@@ -295,4 +329,4 @@ The new Pot was funded from the recovered cNGN; it did not need a second corrido
 
 Owner, member, vendor, and payee are **generated demo keys**, not real people. The owner key is separate from the agent key; no private key is committed. The vendor and payee are not independent users; the onchain paths and policy boundaries are real.
 
-**Time check:** submissions close Mon 7 Dec 09:00 GMT. The UI is live. Next is the 90-second video; do not start Self or Agent Vault.
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. All four tracks are built. Next is the 90-second video.

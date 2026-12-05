@@ -1,0 +1,1 @@
+{"name":"vessel-agentvault","private":true,"type":"module","dependencies":{"@agentvault/playwright":"https://app.agentvault.io/sdk/agentvault-playwright.tgz","@selfxyz/agent-sdk":"^0.3.1","viem":"^2.58.10"}}
