@@ -1,0 +1,150 @@
+{
+  "celoTopup": {
+    "from": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+    "to": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d",
+    "amountAtomic": "13000000000000000000",
+    "amount": "13 CELO",
+    "tx": "0xd846136c6f9909738cf4ac39f05be9864050a104508d1ace70f9fe856ad3322e",
+    "status": "success",
+    "tag": null,
+    "tagNote": "Untagged by necessity: the EIP-7702 Altana account rejects unrecognised calldata, so a tagged value-only deposit reverts. The tagged estimate is in the log; every spend/action tx stays tagged.",
+    "before": "1572022825065327551",
+    "after": "14572022825065327551",
+    "sentAt": "2026-12-05T18:38:36.325Z",
+    "note": "Internal move between demo keys for the Session B key registration fee; not external funding."
+  },
+  "wallet": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d",
+  "sessionA": {
+    "keyId": "0xf725494c54176d1ce114b7c6f18135fbbdf5321986222bb99e6f485dbd56e946",
+    "keyHash": "0x8f2ce7a5779a8e7cc4a63de619394dad06d8cd7857b85d0a73594f59e2db61a9",
+    "grantTx": "0x507817eaf0f988ca7114df37be4b1ade0a85784db5ab5d75b963a0a69904520c",
+    "revokeTx": "0x523f26c22ba3a1807e0c6064232cf8b100878c7d8236e26166615de0eaeef1c3",
+    "revokedAt": "2026-12-05T04:35:42.220Z",
+    "status": "revoked"
+  },
+  "sessionB": {
+    "status": "granted",
+    "keyId": "0xecf9d833658c89ed9c971e80bbed58cf2ee86b1006140c04539c8c1088ce06f9",
+    "keyHash": "0x555926bb884d25e499757535007935fc74ec5f35da721004f65e5adc5b934a8e",
+    "publicKey": "0x0485f96cd819d9a527ece9b6e7a7b3aca0c355fdea3c266524a6ce968311d75d7a6f8078290dfd070b3648603ff5634dfd551eac790db5a4b4e0ce20a3507709c3",
+    "grantTx": "0x789107eb742a0adc47aa6482b87ee4b1fd0f9f56ec9b29b51bc43f3eb2d35089",
+    "grantAttribution": null,
+    "expiry": 1797100731,
+    "expiryISO": "2026-12-12T18:38:51.000Z",
+    "permissions": {
+      "calls": [
+        {
+          "to": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f"
+        },
+        {
+          "to": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e"
+        },
+        {
+          "to": "0x5df8aE2B963165b735B18Ca86B1ea448d2AA032C"
+        }
+      ],
+      "spend": [
+        {
+          "token": "0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f",
+          "limit": "200000000",
+          "period": "day"
+        },
+        {
+          "token": "0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e",
+          "limit": "100000",
+          "period": "day"
+        }
+      ]
+    },
+    "legs": [
+      {
+        "chainId": 42220,
+        "kind": "account",
+        "status": "CONFIRMED",
+        "transactionHash": "0x789107eb742a0adc47aa6482b87ee4b1fd0f9f56ec9b29b51bc43f3eb2d35089",
+        "blockNumber": "84595186"
+      },
+      {
+        "chainId": 42220,
+        "kind": "registry",
+        "status": "CONFIRMED",
+        "via": "bundled",
+        "transactionHash": "0x789107eb742a0adc47aa6482b87ee4b1fd0f9f56ec9b29b51bc43f3eb2d35089",
+        "blockNumber": "84595186"
+      }
+    ],
+    "grantedAt": "2026-12-05T18:39:19.675Z",
+    "note": "Session B is left ACTIVE for inspection. Session A (revoked) proves revocation.",
+    "registrationCelo": {
+      "before": "14572022825065327551",
+      "after": "2713848987897510412",
+      "spent": "11858173837167815038",
+      "note": "KeyStore registration + relay gas, paid by the Altana account."
+    }
+  },
+  "allowed": {
+    "amountAtomic": "10000000",
+    "amount": "10 cNGN",
+    "to": "0x46e907cf4695797F3e41300Aa9505F797D5Ce962",
+    "tx": "0xe92865784a2af177a01409ff4fccbd08e77ee633e15c5ae82e6f87f2c27200e9",
+    "status": "CONFIRMED",
+    "tag": [
+      "altana",
+      "celo_ea3016c702c6"
+    ],
+    "walletCngnBefore": "17299671",
+    "walletCngnAfter": "7299671",
+    "vendorCngnBefore": "1120000000",
+    "vendorCngnAfter": "1130000000",
+    "executedAt": "2026-12-05T18:39:30.670Z",
+    "relayFeeUsdt": "4616"
+  },
+  "overCap": {
+    "error": "spend_limit_exceeded",
+    "message": "This session key's spending limit does not cover this in cNGN. Grant a new session key with a higher limit, as limits cannot be raised.",
+    "tx": null,
+    "expected": "spend_limit_exceeded"
+  },
+  "completedAt": "2026-12-05T18:39:40.807Z",
+  "usdtPool": {
+    "from": "0x9EBDEB2b8A0D1cD3aBFcA49D78FFA281DE02Aaf6",
+    "to": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d",
+    "amountAtomic": "20053",
+    "amount": "0.020053 USDT",
+    "tx": "0xe9f765f063e0661e74501eba6d1b40f9511b4c4bd942383847958a6b56f9e49b",
+    "tag": "celo_ea3016c702c6",
+    "oldAgentBefore": "20053",
+    "altanaBefore": "22056",
+    "altanaAfter": "42109",
+    "sentAt": "2026-12-05T18:46:31.373Z",
+    "note": "B2 fallback pool: the Altana session is the payer.",
+    "altanaBeforeNote": "0.022056, not 0.026672: the tagged 10 cNGN execute paid a 0.004616 USDT relay fee from the same wallet."
+  },
+  "balances": {
+    "altana": {
+      "cngn": "7299671",
+      "usdt": "42109"
+    },
+    "oldAgent": {
+      "usdt": "0"
+    },
+    "vendor": {
+      "cngn": "1130000000"
+    }
+  },
+  "onchainCheck": {
+    "at": "2026-12-05T18:51:00.634Z",
+    "accountKeyHashes": [
+      "0x1792d73f0d48b3963862ad0e54c84af68aa8e7d3ef1b272144ea03f592e1e6cc",
+      "0x555926bb884d25e499757535007935fc74ec5f35da721004f65e5adc5b934a8e"
+    ],
+    "sessionAKeyHashPresent": false,
+    "sessionBKeyHashPresent": true,
+    "sessionBKey": {
+      "expiry": 1797100731,
+      "keyType": 2,
+      "isSuperAdmin": false
+    },
+    "note": "Account getKeys returns the admin key and Session B only; Session A getKey reverts."
+  }
+}

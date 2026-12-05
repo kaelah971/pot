@@ -1,0 +1,85 @@
+{
+  "attemptedAt": "2026-12-05T18:47:09.415Z",
+  "payer": {
+    "kind": "Altana Session B (live)",
+    "wallet": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d",
+    "sessionKeyId": "0xecf9d833658c89ed9c971e80bbed58cf2ee86b1006140c04539c8c1088ce06f9",
+    "grantTx": "0x789107eb742a0adc47aa6482b87ee4b1fd0f9f56ec9b29b51bc43f3eb2d35089"
+  },
+  "gate267": {
+    "at": "2026-12-05T18:46:25.675Z",
+    "gate": "https://pot-delta-sooty.vercel.app/api/agent/bill",
+    "self": {
+      "agentId": 267,
+      "address": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57"
+    },
+    "requestBody": {
+      "serviceID": "airtel",
+      "serviceCategory": "AIRTIME",
+      "network": "AIRTEL",
+      "billersCode": "08021234567",
+      "nairaAmount": 50
+    },
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "self": {
+        "agentId": "267",
+        "address": "0x929Eb2079a5CA73D401C5906A294984Dd924Dc57",
+        "agentKey": "0x000000000000000000000000929eb2079a5ca73d401c5906a294984dd924dc57"
+      },
+      "upstreamStatus": 400,
+      "price": null,
+      "delivery": {
+        "status": "SUCCESS",
+        "requestId": "202612050534olza1uh0tmsu",
+        "txHash": "0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8",
+        "note": "Real AbaPay Airtel 100 NGN bill delivered earlier; this gate serves its receipt. It is not a new bill."
+      }
+    }
+  },
+  "billParams": {
+    "serviceID": "airtel",
+    "serviceCategory": "AIRTIME",
+    "network": "AIRTEL",
+    "billersCode": "08021234567",
+    "nairaAmount": 50,
+    "token": "USDT",
+    "blockchain": "CELO",
+    "wallet_address": "0x5AEADD9Da2Ba4cee68bB489036FFB6851D09A22d"
+  },
+  "b1": {
+    "path": "Textile cNGN -> USDT, vendor as taker",
+    "sellAmountAtomic": "1000000000",
+    "sellAmount": "1000 cNGN",
+    "result": "no firm quote: below_minimum",
+    "minimumAtomic": "1452700000",
+    "minimum": "1452.7 cNGN",
+    "vendorCngnAtomic": "1130000000",
+    "liquidCngnOutsidePotAtomic": "1137299671",
+    "potUntouched": true,
+    "reason": "1,000 cNGN is below Textile RFQ minimum 1,452.7 cNGN, and all liquid cNGN outside the Pot after the 10 cNGN cap test is 1,137.299671 (vendor 1,130 + Altana 7.299671). The Pot 60 was not touched."
+  },
+  "b2": {
+    "path": "pool existing USDT, pay 50 NGN Airtel",
+    "poolTx": "0xe9f765f063e0661e74501eba6d1b40f9511b4c4bd942383847958a6b56f9e49b",
+    "poolTag": "celo_ea3016c702c6",
+    "altanaUsdtBeforePool": "22056",
+    "altanaUsdtAfterPool": "42109",
+    "quote50NgnUsdt": "37130",
+    "enoughFor50Ngn": true,
+    "attempt": {
+      "status": 400,
+      "body": {
+        "x402Version": 2,
+        "success": false,
+        "retryable": false,
+        "errorCode": "EXAMPLE_NUMBER",
+        "error": "That looks like an example phone number (e.g. from AbaPay's docs), not a real recipient. Use the recipient's actual number. Nothing was charged."
+      }
+    }
+  },
+  "newSettlement": false,
+  "reason": "AbaPay refused the fixed recipient 08021234567 as an example number with HTTP 400 before issuing any 402 challenge. Nothing was charged and no settlement transaction exists.",
+  "disclosure": "No new x402 settlement was created. The previously settled real Airtel 100 NGN bill (request 202612050534olza1uh0tmsu, tx 0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8) remains the only delivered bill."
+}

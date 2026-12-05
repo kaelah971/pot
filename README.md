@@ -128,6 +128,15 @@ previously delivered real Airtel 100 NGN receipt (`202612050534olza1uh0tmsu`,
 `0xe5cfe1d6734127f15e3c29f7adbed002f1ffdfc26854807521d4201a73b683e8`). No new bill was paid
 for this gate demo.
 
+On 5 Dec 2026 we tried to replace that receipt with a fresh settlement from the
+live Altana Session B. The gate still verified Self 267 (**HTTP 200**, same
+Airtel parameters, 50 NGN), but AbaPay now refuses the fixed recipient `08021234567` with **HTTP
+400 `EXAMPLE_NUMBER`** before issuing any 402 challenge — at 50 and 100 NGN, in
+local and international formats. Nothing was charged and **no new settlement tx
+or request id exists**; the earlier Airtel bill remains the only delivered one.
+Evidence: [`deployments/x402-gate.json`](deployments/x402-gate.json),
+[`deployments/x402-settlement.json`](deployments/x402-settlement.json).
+
 ### UI
 
 | Page | Screenshot |
@@ -307,6 +316,34 @@ settlement `0x65bf…0481`, refund queued. Airtel succeeded.
 The revoke transaction also carries no ERC-8021 suffix (relay transaction).
 The exact 6b and 6d errors are recorded in `deployments/celo-mainnet.json`.
 
+**Session A (revoked) and Session B (live)**
+
+| | Session A | Session B |
+|---|---|---|
+| Grant tx | [`0x507817…520c`](https://celoscan.io/tx/0x507817eaf0f988ca7114df37be4b1ade0a85784db5ab5d75b963a0a69904520c) | [`0x789107…5089`](https://celoscan.io/tx/0x789107eb742a0adc47aa6482b87ee4b1fd0f9f56ec9b29b51bc43f3eb2d35089) |
+| keyId | `0xf725494c…e946` | `0xecf9d833…6f9` |
+| keyHash | `0x8f2ce7a5…b1a9` | `0x555926bb…a8e` |
+| Expiry | 7 days | **2026-12-12T18:38:51Z** |
+| State | **revoked** in one tx | **left active for inspection** |
+
+**Session A (revoked) proves revocation; Session B is live for inspection.**
+Session A's revoke and post-revoke refusal are above. Session B is a fresh key
+with the same scope: **200 cNGN/day**, **0.10 USDT/day**,
+calls limited to cNGN, USDT and `0x5df8…032C`, 7-day expiry. Its first tagged
+execute moved **10 cNGN to the vendor**
+([`0xe92865…00e9`](https://celoscan.io/tx/0xe92865784a2af177a01409ff4fccbd08e77ee633e15c5ae82e6f87f2c27200e9),
+tag `altana,celo_ea3016c702c6`); a **250 cNGN** execute was refused
+`spend_limit_exceeded` with no tx. The cap is per key, so 10 allowed + 250
+refused are on the same live session. On-chain `getKeys` now returns exactly
+two keyHashes — the admin `0x1792…e6cc` and Session B `0x5559…a8e` — while
+Session A's `0x8f2c…b1a9` reverts `getKey`. Machine-readable:
+[`deployments/altana-live.json`](deployments/altana-live.json).
+
+A session-key registration costs about 11.9 CELO on Celo, so the admin wallet
+was topped up internally (13 CELO from the old agent; untagged by necessity —
+the EIP-7702 account reverts on any unrecognised calldata, so a tagged
+value-only deposit cannot be built).
+
 **Funding**
 
 - Pot `setAgent`: [`0x1718a2…581d0`](https://celoscan.io/tx/0x1718a24aa8619ed4cee3ec4655320dc7177f10dbdb1518a4ad0967a5a9e581d0)
@@ -317,12 +354,15 @@ The exact 6b and 6d errors are recorded in `deployments/celo-mainnet.json`.
 - Pot `pay(Altana, 207.299671 cNGN)`: [`0xd66260…82a7`](https://celoscan.io/tx/0xd662606ae812be757dfd1db5341f09f36169d1a2191238d75b2beab0a7a982a7)
 - 0.10 USDT to Altana: [`0xb3b5ba…df1d`](https://celoscan.io/tx/0xb3b5ba6941aa8e5519db49f9d892013d0c9c59f459aed62e64b4eaa7b53fdf1d)
 - 0.08 USDT top-up: [`0xd1325f…dbaf`](https://celoscan.io/tx/0xd1325fe755c6bc188356ac078d1c8eb2ec300039804d6a31731a8c2a2e2edbaf)
+- 13 CELO Session B registration top-up: [`0xd84613…322e`](https://celoscan.io/tx/0xd846136c6f9909738cf4ac39f05be9864050a104508d1ace70f9fe856ad3322e) (untagged value-only deposit; the account rejects tagged calldata)
+- 0.020053 USDT pooled to the Altana payer: [`0xe9f765…e49b`](https://celoscan.io/tx/0xe9f765f063e0661e74501eba6d1b40f9511b4c4bd942383847958a6b56f9e49b), tag `celo_ea3016c702c6`
 
 The Pot held **207.299671 cNGN**, not 300. All 207.299671 was moved to the
 Altana wallet; 300 could not be moved without inventing funds. AbaPay's asset
-list has no cNGN, hence the USDT bill and USDT cap. The Altana wallet now holds
-0.026672 USDT. Later, **180 cNGN was restored to the Pot** for the UI demo and
-17.299671 was left in the Altana wallet.
+list has no cNGN, hence the USDT bill and USDT cap. Later, **180 cNGN was restored to the Pot** for the UI demo and
+17.299671 was left in the Altana wallet. After the Session B work the Altana
+wallet holds **7.299671 cNGN and 0.042109 USDT** (10 cNGN moved to the vendor,
+0.004616 USDT relay fee on that tagged execute, 0.020053 USDT pooled in).
 
 ### Legacy corridor evidence
 
@@ -334,8 +374,15 @@ The tagged Textile conversion happened on the old Pot before retirement and rema
 
 The new Pot was funded from the recovered cNGN; it did not need a second corridor swap.
 
+A fresh conversion was attempted on 5 Dec 2026 and **did not quote**: Textile's
+cNGN→USDT RFQ minimum is **1,452.7 cNGN**, and liquid cNGN outside the Pot was
+**1,137.299671** (vendor 1,130 + Altana 7.299671) after the 10 cNGN Session B
+test. The Pot's 60 cNGN was not touched, so no approve or swap was sent. The
+recorded **1 USD₮ → 1,452.555189 cNGN** conversion remains valid onchain.
+Evidence: [`deployments/corridor-fresh.json`](deployments/corridor-fresh.json).
+
 ### Disclosure
 
 Owner, member, vendor, and payee are **generated demo keys**, not real people. The owner key is separate from the agent key; no private key is committed. The vendor and payee are not independent users; the onchain paths and policy boundaries are real.
 
-**Time check:** submissions close Mon 7 Dec 09:00 GMT. Three tracks have a demo path; the Agent Vault attempt is recorded above and is **not claimed**, and the x402 delivery disclosure stands. Next is the 90-second video.
+**Time check:** submissions close Mon 7 Dec 09:00 GMT. Three tracks have a demo path, with Altana Session B left live for inspection; the Agent Vault attempt is recorded above and is **not claimed**. The x402 delivery disclosure stands: the fresh Session B payment was blocked upstream by AbaPay's example-number guard, so **no new settlement** exists and no claim is made beyond the earlier real Airtel bill. Next is the 90-second video.

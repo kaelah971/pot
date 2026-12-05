@@ -1,0 +1,31 @@
+{
+  "attemptedAt": "2026-12-05T18:41:00.000Z",
+  "direction": "cNGN -> USDT",
+  "taker": "0x46e907cf4695797F3e41300Aa9505F797D5Ce962",
+  "takerRole": "vendor",
+  "sellAmount": "1000000000",
+  "sellAmountHuman": "1000 cNGN",
+  "result": "below_minimum",
+  "httpStatus": 400,
+  "errorCode": "invalid_request",
+  "minimumAtomic": "1452700000",
+  "minimumHuman": "1452.7 cNGN",
+  "vendorCngnAtomic": "1130000000",
+  "altanaCngnAtomic": "7299671",
+  "liquidCngnOutsidePotAtomic": "1137299671",
+  "potCngnAtomic": "60000000",
+  "potUntouched": true,
+  "approveTx": null,
+  "swapTx": null,
+  "quoteAttempts": "47+ retries over ~2 minutes, every one below_minimum; stopped rather than pad the vendor balance from the Pot",
+  "reason": "Textile's cNGN->USDT RFQ minimum is 1,452.7 cNGN. After the 10 cNGN Session B test the vendor holds 1,130 cNGN and Altana holds 7.299671, so liquid cNGN outside the Pot is 1,137.299671 against a 1,452.7 minimum. The Pot's 60 cNGN was not touched.",
+  "legacyConversion": {
+    "direction": "USDT -> cNGN",
+    "sellAmount": "1000000",
+    "buyAmount": "1452555189",
+    "swapTx": "0xbde9d782676ce0a68005f85f9001c0d8bca599d873c0b98c3ab0d1a25216739c",
+    "depositTx": "0x16081e8088aa2afc449283e424bd5de1518f68035bb46fe33c97f296ad5d0db0",
+    "status": "remains valid onchain"
+  },
+  "note": "No fresh corridor conversion was run. This file records the quote refusal, not a swap."
+}
